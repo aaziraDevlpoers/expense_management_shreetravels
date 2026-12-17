@@ -52,6 +52,7 @@ export const updateUserSchema = z.object({
   role: z.enum(["ADMIN", "BPO"]).optional(),
   isActive: z.boolean().optional(),
   password: z.string().min(8).max(128).optional().or(z.literal("")),
+  adminPassword: z.string().min(1).max(128).optional().or(z.literal("")),
 });
 
 export const createDriverSchema = z.object({

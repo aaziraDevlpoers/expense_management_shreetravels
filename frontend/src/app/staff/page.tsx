@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { Plus, Edit2, ShieldOff, Trash2, Eye, EyeOff } from "lucide-react";
+import { Plus, Edit2, ShieldOff, Trash2, Eye, EyeOff, KeyRound } from "lucide-react";
 
 interface StaffUser {
   id: string;
@@ -25,13 +25,22 @@ export default function StaffPage() {
     name: "",
     email: "",
     password: "",
+    adminPassword: "",
     role: "BPO" as "ADMIN" | "BPO",
     isActive: true,
   });
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  const [pwTarget, setPwTarget] = useState<StaffUser | null>(null);
+  const [pwForm, setPwForm] = useState({ adminPassword: "", newPassword: "", confirmPassword: "" });
+  const [pwError, setPwError] = useState<string | null>(null);
+  const [pwSaving, setPwSaving] = useState(false);
+  const [showPwNew, setShowPwNew] = useState(false);
+  const [showPwAdmin, setShowPwAdmin] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -49,7 +58,15 @@ export default function StaffPage() {
 
   function openCreate() {
     setEditing(null);
-    setForm({ username: "", name: "", email: "", password: "", role: "BPO", isActive: true });
+    setForm({
+      username: "",
+      name: "",
+      email: "",
+      password: "",
+      adminPassword: "",
+      role: "BPO",
+      isActive: true,
+    });
     setError(null);
     setModalOpen(true);
   }
@@ -61,6 +78,7 @@ export default function StaffPage() {
       name: u.name,
       email: u.email || "",
       password: "",
+      adminPassword: "",
       role: u.role,
       isActive: u.isActive,
     });
@@ -68,9 +86,21 @@ export default function StaffPage() {
     setModalOpen(true);
   }
 
+  function openResetPassword(u: StaffUser) {
+    setPwTarget(u);
+    setPwForm({ adminPassword: "", newPassword: "", confirmPassword: "" });
+    setPwError(null);
+    setShowPwNew(false);
+    setShowPwAdmin(false);
+  }
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (editing && form.password && !form.adminPassword) {
+      setError("Please enter your Admin password to authorize changing this user's password.");
+      return;
+    }
     setSaving(true);
     try {
       const url = editing ? `/api/users/${editing.id}` : "/api/users";
@@ -81,9 +111,17 @@ export default function StaffPage() {
             email: form.email,
             role: form.role,
             isActive: form.isActive,
-            ...(form.password ? { password: form.password } : {}),
+            ...(form.password
+              ? { password: form.password, adminPassword: form.adminPassword }
+              : {}),
           }
-        : form;
+        : {
+            username: form.username,
+            name: form.name,
+            email: form.email,
+            password: form.password,
+            role: form.role,
+          };
 
       const res = await fetch(url, {
         method,
@@ -99,6 +137,36 @@ export default function StaffPage() {
       await loadUsers();
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleResetUserPassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (!pwTarget) return;
+    setPwError(null);
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      setPwError("New passwords do not match.");
+      return;
+    }
+    setPwSaving(true);
+    try {
+      const res = await fetch(`/api/users/${pwTarget.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          password: pwForm.newPassword,
+          adminPassword: pwForm.adminPassword,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setPwError(json.error || "Failed to change password");
+        return;
+      }
+      setPwTarget(null);
+      await loadUsers();
+    } finally {
+      setPwSaving(false);
     }
   }
 
@@ -206,6 +274,13 @@ export default function StaffPage() {
                           <span>Revoke Session</span>
                         </button>
                       )}
+                      <button
+                        onClick={() => openResetPassword(u)}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded border border-amber-300 text-amber-800 hover:bg-amber-50"
+                      >
+                        <KeyRound className="w-3 h-3" />
+                        <span>Password</span>
+                      </button>
                       <button
                         onClick={() => openEdit(u)}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-300 text-slate-700 hover:bg-slate-100"
@@ -322,6 +397,33 @@ export default function StaffPage() {
                   </button>
                 </div>
               </div>
+              {editing && form.password.length > 0 && (
+                <div className="p-3 rounded bg-amber-50 border border-amber-200 space-y-2">
+                  <div className="text-[11px] font-semibold text-amber-900">
+                    Admin Verification Required
+                  </div>
+                  <p className="text-[11px] text-amber-800">
+                    Employee&apos;s current password is not needed. Enter your Admin password to confirm.
+                  </p>
+                  <div className="relative">
+                    <input
+                      type={showAdminPassword ? "text" : "password"}
+                      value={form.adminPassword}
+                      onChange={(e) => setForm({ ...form, adminPassword: e.target.value })}
+                      required
+                      placeholder="Enter your Admin password"
+                      className="w-full px-3 py-2 pr-9 bg-white border border-amber-300 rounded"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowAdminPassword((v) => !v)}
+                      className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                    >
+                      {showAdminPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
@@ -336,6 +438,97 @@ export default function StaffPage() {
                   className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Account"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {pwTarget && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden">
+            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+              <h3 className="text-sm font-semibold">
+                Change Password — @{pwTarget.username}
+              </h3>
+              <button onClick={() => setPwTarget(null)}>✕</button>
+            </div>
+            <form onSubmit={handleResetUserPassword} className="p-5 space-y-3 text-xs">
+              {pwError && (
+                <div className="p-2.5 rounded bg-rose-50 border border-rose-200 text-rose-800">
+                  {pwError}
+                </div>
+              )}
+              <div className="p-2.5 rounded bg-amber-50 border border-amber-200 text-amber-900 text-[11px]">
+                No current employee password is required. Verify your Admin password below to set a new password for <strong>{pwTarget.name}</strong>.
+              </div>
+              <div>
+                <label className="block font-semibold mb-1">Verify Admin Password *</label>
+                <div className="relative">
+                  <input
+                    type={showPwAdmin ? "text" : "password"}
+                    value={pwForm.adminPassword}
+                    onChange={(e) => setPwForm({ ...pwForm, adminPassword: e.target.value })}
+                    required
+                    placeholder="Enter your Admin password"
+                    className="w-full px-3 py-2 pr-9 border border-slate-300 rounded"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPwAdmin((v) => !v)}
+                    className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                  >
+                    {showPwAdmin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label className="block font-semibold mb-1">New Password (min 8 chars) *</label>
+                <div className="relative">
+                  <input
+                    type={showPwNew ? "text" : "password"}
+                    value={pwForm.newPassword}
+                    onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
+                    required
+                    minLength={8}
+                    placeholder="Minimum 8 characters"
+                    className="w-full px-3 py-2 pr-9 border border-slate-300 rounded"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPwNew((v) => !v)}
+                    className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                  >
+                    {showPwNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label className="block font-semibold mb-1">Confirm New Password *</label>
+                <input
+                  type={showPwNew ? "text" : "password"}
+                  value={pwForm.confirmPassword}
+                  onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
+                  required
+                  minLength={8}
+                  placeholder="Re-enter new password"
+                  className="w-full px-3 py-2 border border-slate-300 rounded"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setPwTarget(null)}
+                  className="px-3 py-1.5 rounded bg-slate-100 text-slate-700"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={pwSaving}
+                  className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
+                >
+                  {pwSaving ? "Updating..." : "Update Password"}
                 </button>
               </div>
             </form>

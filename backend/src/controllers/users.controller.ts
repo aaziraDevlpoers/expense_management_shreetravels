@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "../config/prisma";
-import { handleApiError, hashPassword, requireAuth } from "../middleware/auth";
+import { handleApiError, hashPassword, requireAuth, verifyPassword } from "../middleware/auth";
 import { createUserSchema, updateUserSchema } from "../validators/schemas";
 import { writeAuditLog } from "../services/audit.service";
 
@@ -126,6 +126,19 @@ export async function updateUser(req: Request, res: Response) {
     if (parsed.role !== undefined) data.role = parsed.role;
     if (parsed.isActive !== undefined) data.isActive = parsed.isActive;
     if (parsed.password) {
+      if (!parsed.adminPassword) {
+        return res.status(400).json({
+          error: "Admin password verification is required to change a user's password",
+        });
+      }
+      const adminUser = await prisma.user.findUnique({ where: { id: ctx.user.id } });
+      if (!adminUser) {
+        return res.status(401).json({ error: "Admin account not found" });
+      }
+      const adminValid = await verifyPassword(parsed.adminPassword, adminUser.passwordHash);
+      if (!adminValid) {
+        return res.status(401).json({ error: "Invalid Admin password" });
+      }
       data.passwordHash = await hashPassword(parsed.password);
     }
 
@@ -144,7 +157,7 @@ export async function updateUser(req: Request, res: Response) {
         },
       });
 
-      if (parsed.isActive === false) {
+      if (parsed.isActive === false || parsed.password) {
         await tx.session.updateMany({
           where: { userId: id, revokedAt: null },
           data: { revokedAt: new Date() },
@@ -158,6 +171,7 @@ export async function updateUser(req: Request, res: Response) {
         action: "USER_UPDATE",
         entityType: "User",
         entityId: user.id,
+        ...(parsed.password ? { reason: "Admin verified credentials and updated user password" } : {}),
         previousValues: {
           name: existing.name,
           email: existing.email,

@@ -125,7 +125,7 @@ export async function me(req: Request, res: Response) {
 
 export async function changePassword(req: Request, res: Response) {
   try {
-    const ctx = await requireAuth(req, ["ADMIN", "BPO"]);
+    const ctx = await requireAuth(req, ["ADMIN"]);
     const parsed = changePasswordSchema.parse(req.body);
 
     const user = await prisma.user.findUnique({ where: { id: ctx.user.id } });
@@ -179,6 +179,11 @@ export async function forgotPassword(req: Request, res: Response) {
 
     let devResetToken: string | undefined;
     if (user) {
+      if (user.role !== "ADMIN") {
+        return res.status(403).json({
+          error: "Only Admin can change employee passwords. Contact your Administrator.",
+        });
+      }
       const rawToken = generateSessionToken();
       const tokenHash = hashSessionToken(rawToken);
       const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
@@ -232,6 +237,12 @@ export async function resetPassword(req: Request, res: Response) {
 
     if (!record || record.usedAt !== null || record.expiresAt <= now || !record.user.isActive) {
       return res.status(400).json({ error: "Invalid or expired reset token" });
+    }
+
+    if (record.user.role !== "ADMIN") {
+      return res.status(403).json({
+        error: "Only Admin can change employee passwords. Contact your Administrator.",
+      });
     }
 
     const newHash = await hashPassword(parsed.newPassword);

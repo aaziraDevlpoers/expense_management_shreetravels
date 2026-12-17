@@ -94,33 +94,68 @@ describe("Auth, Single Session & Password Flows (Integration)", () => {
     expect(bpoMe.status).toBe(401);
   });
 
-  it("shouldChangeAndResetPasswordUsingToken", async () => {
+  it("shouldRestrictPasswordChangesToAdminWithAdminCredentialVerification", async () => {
     const bpoAgent = request.agent(app);
-    await bpoAgent
+    const bpoLogin = await bpoAgent
       .post("/api/auth/login")
       .send({ username: "bpo1", password: "Bpo@12345" });
+    const bpoId = bpoLogin.body.user.id;
 
-    const changeRes = await bpoAgent
+    // BPO cannot change their own password
+    const bpoChangeRes = await bpoAgent
       .post("/api/auth/change-password")
       .send({ currentPassword: "Bpo@12345", newPassword: "NewBpo@12345" });
-    expect(changeRes.status).toBe(200);
+    expect(bpoChangeRes.status).toBe(403);
 
-    await bpoAgent.post("/api/auth/logout");
-
-    const forgotRes = await request(app)
+    // BPO cannot use forgot-password
+    const bpoForgotRes = await request(app)
       .post("/api/auth/forgot-password")
       .send({ identifier: "bpo1" });
+    expect(bpoForgotRes.status).toBe(403);
+
+    // Admin must verify their own Admin password to change an employee's password
+    const adminAgent = request.agent(app);
+    await adminAgent
+      .post("/api/auth/login")
+      .send({ username: "admin", password: "Admin@12345" });
+
+    const missingAdminPw = await adminAgent
+      .patch(`/api/users/${bpoId}`)
+      .send({ password: "NewBpo@12345" });
+    expect(missingAdminPw.status).toBe(400);
+
+    const wrongAdminPw = await adminAgent
+      .patch(`/api/users/${bpoId}`)
+      .send({ password: "NewBpo@12345", adminPassword: "WrongPassword" });
+    expect(wrongAdminPw.status).toBe(401);
+
+    const validChange = await adminAgent
+      .patch(`/api/users/${bpoId}`)
+      .send({ password: "NewBpo@12345", adminPassword: "Admin@12345" });
+    expect(validChange.status).toBe(200);
+
+    // Employee can now log in with the new password
+    const loginNew = await request(app)
+      .post("/api/auth/login")
+      .send({ username: "bpo1", password: "NewBpo@12345" });
+    expect(loginNew.status).toBe(200);
+  });
+
+  it("shouldAllowAdminPasswordResetUsingToken", async () => {
+    const forgotRes = await request(app)
+      .post("/api/auth/forgot-password")
+      .send({ identifier: "admin" });
     expect(forgotRes.status).toBe(200);
     expect(forgotRes.body.devResetToken).toBeTruthy();
 
     const resetRes = await request(app)
       .post("/api/auth/reset-password")
-      .send({ token: forgotRes.body.devResetToken, newPassword: "ResetBpo@99" });
+      .send({ token: forgotRes.body.devResetToken, newPassword: "ResetAdmin@99" });
     expect(resetRes.status).toBe(200);
 
     const loginNew = await request(app)
       .post("/api/auth/login")
-      .send({ username: "bpo1", password: "ResetBpo@99" });
+      .send({ username: "admin", password: "ResetAdmin@99" });
     expect(loginNew.status).toBe(200);
   });
 });

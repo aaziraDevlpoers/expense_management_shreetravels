@@ -222,17 +222,19 @@ export function AppShell({
             </span>
           </div>
           <div className="space-y-1.5">
-            <button
-              onClick={() => {
-                setPwError(null);
-                setPwSuccess(null);
-                setPwModalOpen(true);
-              }}
-              className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors"
-            >
-              <KeyRound className="w-3.5 h-3.5" />
-              <span>Change Password</span>
-            </button>
+            {user.role === "ADMIN" && (
+              <button
+                onClick={() => {
+                  setPwError(null);
+                  setPwSuccess(null);
+                  setPwModalOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors"
+              >
+                <KeyRound className="w-3.5 h-3.5" />
+                <span>Change Password</span>
+              </button>
+            )}
             <button
               onClick={handleLogout}
               className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-white/10 hover:bg-rose-600/80 text-xs font-medium text-white transition-colors"
@@ -278,7 +280,7 @@ export function AppShell({
         </main>
       </div>
 
-      {pwModalOpen && (
+      {pwModalOpen && user.role === "ADMIN" && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden">
             <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
