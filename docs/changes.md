@@ -37,3 +37,4 @@
    - Isolated Playwright E2E tests onto dedicated ports (`3001`/`4001`) and added a `NODE_ENV === "test"` DB guard in `backend/src/app.ts`.
    - Added wildcard `FRONTEND_ORIGIN` matching and automatic `https://*.trycloudflare.com` allowance in non-production mode for Cloudflare Tunnel previews.
    - Updated single-active-session policy so logging in from a new device automatically revokes/logs out the previous active device instead of blocking with `409`.
+   - Added `backend/api/index.ts`, `backend/vercel.json`, and `postinstall: prisma generate` for Vercel Express serverless deployment.
