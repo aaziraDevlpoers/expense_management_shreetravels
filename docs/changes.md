@@ -39,3 +39,5 @@
    - Updated single-active-session policy so logging in from a new device automatically revokes/logs out the previous active device instead of blocking with `409`.
    - Added `backend/api/index.ts`, `backend/vercel.json`, and `postinstall: prisma generate` for Vercel Express serverless deployment.
    - Replaced `DA PAY` (`daPay`) with `START KM` (`startKm`) across Prisma schema, backend APIs, Excel/PDF exports, frontend forms/tables/dashboards, and tests (`START KM` is an odometer reading excluded from rupee balance calculations).
+   - Updated `QuickEntryForm.tsx` to display the last 10 entries in the recent entries preview (showing global last 10 entries from `/api/entries` when no driver is selected, or the selected driver's last 10 entries, including the `START KM` column).
+   - Redesigned `QuickEntryForm.tsx` with a clean English layout: 4-column top row (`Driver`, `Car`, `Date`, `Trip Details`), green `Advances (Jama)` panel (`Office Advance`, `Customer Advance`), rose `Expenses, Start KM & Cash Jama` panel, live formula calculation bar, 4 summary KPI cards, and color-tinted `Recent Entries — Last 10` table.
