@@ -13,7 +13,7 @@ describe("Excel Import Validation & Duplicate Detection", () => {
       "TRIP DETAILS",
       "OFF ADV",
       "CUST ADV",
-      "DA PAY",
+      "START KM",
       "FUEL",
       "TOLL/P",
       "OTHER",
@@ -30,13 +30,13 @@ describe("Excel Import Validation & Duplicate Detection", () => {
       "CO TO SASWAD RETURN - CR",
       800,
       0,
-      -1191,
+      45120,
       454,
       0,
       110,
       400,
       0,
-      1027,
+      -164,
       "",
     ]);
     // Duplicate of row above
@@ -47,13 +47,13 @@ describe("Excel Import Validation & Duplicate Detection", () => {
       "CO TO SASWAD RETURN - CR",
       800,
       0,
-      -1191,
+      45120,
       454,
       0,
       110,
       400,
       0,
-      1027,
+      -164,
       "",
     ]);
     // Invalid driver
@@ -87,7 +87,8 @@ describe("Excel Import Validation & Duplicate Detection", () => {
     expect(result.validCount).toBe(1);
     expect(result.duplicateCount).toBe(1);
     expect(result.invalidCount).toBe(1);
-    expect(result.rows[0].tripBalance).toBe("1027.00");
+    expect(result.rows[0].tripBalance).toBe("-164.00");
+    expect(result.rows[0].startKm).toBe("45120.00");
     expect(result.rows[1].isDuplicate).toBe(true);
     expect(result.rows[2].errors[0]).toContain("Driver not found");
   });

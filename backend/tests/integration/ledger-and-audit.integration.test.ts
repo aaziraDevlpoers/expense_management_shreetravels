@@ -59,7 +59,7 @@ describe("Financial Ledger, Recalculation, Reversal & Audit (Integration)", () =
       tripDetails: "CO TO SASWAD RETURN - CR",
       offAdv: "800",
       custAdv: "0",
-      daPay: "-1191",
+      startKm: "45120",
       fuel: "454",
       tollParking: "0",
       other: "110",
@@ -67,8 +67,8 @@ describe("Financial Ledger, Recalculation, Reversal & Audit (Integration)", () =
       cashJama: "0",
     });
     expect(e1.status).toBe(201);
-    expect(Number(e1.body.entry.tripBalance)).toBe(1027);
-    expect(Number(e1.body.entry.runningBalance)).toBe(2382);
+    expect(Number(e1.body.entry.tripBalance)).toBe(-164);
+    expect(Number(e1.body.entry.runningBalance)).toBe(1191);
 
     const e2 = await bpoAgent.post("/api/entries").send({
       date: "2026-12-04",
@@ -77,7 +77,7 @@ describe("Financial Ledger, Recalculation, Reversal & Audit (Integration)", () =
       tripDetails: "DROP - CR + PICKUP - CASH",
       offAdv: "1419",
       custAdv: "3750",
-      daPay: "0",
+      startKm: "45300",
       fuel: "1419",
       tollParking: "0",
       other: "0",
@@ -86,7 +86,7 @@ describe("Financial Ledger, Recalculation, Reversal & Audit (Integration)", () =
     });
     expect(e2.status).toBe(201);
     expect(Number(e2.body.entry.tripBalance)).toBe(-600);
-    expect(Number(e2.body.entry.runningBalance)).toBe(1782);
+    expect(Number(e2.body.entry.runningBalance)).toBe(591);
 
     // Edit earlier entry and confirm subsequent running balance updates
     const editRes = await bpoAgent.patch(`/api/entries/${e1.body.entry.id}`).send({
@@ -94,16 +94,16 @@ describe("Financial Ledger, Recalculation, Reversal & Audit (Integration)", () =
       reason: "Fuel bill corrected by +100",
     });
     expect(editRes.status).toBe(200);
-    expect(Number(editRes.body.entry.tripBalance)).toBe(927);
-    expect(Number(editRes.body.entry.runningBalance)).toBe(2282);
+    expect(Number(editRes.body.entry.tripBalance)).toBe(-264);
+    expect(Number(editRes.body.entry.runningBalance)).toBe(1091);
 
     const ledgerRes = await bpoAgent.get(`/api/drivers/${driverId}`);
     expect(ledgerRes.status).toBe(200);
-    expect(ledgerRes.body.summary.netClosingBalance).toBe("1682.00");
+    expect(ledgerRes.body.summary.netClosingBalance).toBe("491.00");
 
     const summaryRes = await bpoAgent.get("/api/summary");
     expect(summaryRes.status).toBe(200);
-    expect(summaryRes.body.rows[0].netBalance).toBe("1682.00");
+    expect(summaryRes.body.rows[0].netBalance).toBe("491.00");
   });
 
   it("shouldRejectEditingEntryWithoutAuditReason", async () => {

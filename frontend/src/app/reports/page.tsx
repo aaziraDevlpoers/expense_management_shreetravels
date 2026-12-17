@@ -13,7 +13,6 @@ interface ReportsResponse {
       openingBal: string;
       offAdv: string;
       custAdv: string;
-      daPay: string;
       fuel: string;
       tollParking: string;
       other: string;
@@ -164,7 +163,7 @@ export default function ReportsPage() {
                   <th className="px-3 py-2.5 text-right">Off Adv</th>
                   <th className="px-3 py-2.5 text-right">Cust Adv</th>
                   <th className="px-3 py-2.5 text-right">Fuel</th>
-                  <th className="px-3 py-2.5 text-right">DA + DA Pay</th>
+                  <th className="px-3 py-2.5 text-right">DA</th>
                   <th className="px-3 py-2.5 text-right">Cash Jama</th>
                   <th className="px-3 py-2.5 text-right">Closing Bal</th>
                 </tr>
@@ -179,7 +178,7 @@ export default function ReportsPage() {
                     <td className="px-3 py-2 text-right"><MoneyCell value={r.custAdv} /></td>
                     <td className="px-3 py-2 text-right"><MoneyCell value={r.fuel} /></td>
                     <td className="px-3 py-2 text-right">
-                      <MoneyCell value={Number(r.da) + Number(r.daPay)} />
+                      <MoneyCell value={r.da} />
                     </td>
                     <td className="px-3 py-2 text-right"><MoneyCell value={r.cashJama} /></td>
                     <td className="px-3 py-2 text-right">

@@ -6,7 +6,7 @@
     "shared": "Shared TypeScript interfaces and decimal.js financial calculation helpers"
   },
   "formulas": {
-    "tripBalance": "(OFF ADV + CUST ADV) - (DA PAY + FUEL + TOLL/P + OTHER + DA + CASH JAMA)",
+    "tripBalance": "(OFF ADV + CUST ADV) - (FUEL + TOLL/P + OTHER + DA + CASH JAMA)",
     "runningBalance": "Opening Balance + Cumulative Trip Balances",
     "balanceMeaning": {
       "positive": "Driver owes us",

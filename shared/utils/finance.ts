@@ -3,7 +3,6 @@ import type DecimalType from "decimal.js";
 export interface TripFinancialAmounts {
   offAdv: DecimalType.Value;
   custAdv: DecimalType.Value;
-  daPay: DecimalType.Value;
   fuel: DecimalType.Value;
   tollParking: DecimalType.Value;
   other: DecimalType.Value;
@@ -22,13 +21,12 @@ export function createFinanceHelpers(Decimal: typeof DecimalType) {
   }
 
   /**
-   * Exact Excel formula:
-   * TRIP BALANCE = (OFF ADV + CUST ADV) - (DA PAY + FUEL + TOLL/P + OTHER + DA + CASH JAMA)
+   * TRIP BALANCE = (OFF ADV + CUST ADV) - (FUEL + TOLL/P + OTHER + DA + CASH JAMA)
+   * Note: START KM is an odometer reading and is excluded from financial calculations.
    */
   function calculateTripBalance(amounts: TripFinancialAmounts): DecimalType {
     const offAdv = toDecimal(amounts.offAdv);
     const custAdv = toDecimal(amounts.custAdv);
-    const daPay = toDecimal(amounts.daPay);
     const fuel = toDecimal(amounts.fuel);
     const tollParking = toDecimal(amounts.tollParking);
     const other = toDecimal(amounts.other);
@@ -36,8 +34,7 @@ export function createFinanceHelpers(Decimal: typeof DecimalType) {
     const cashJama = toDecimal(amounts.cashJama);
 
     const totalAdvances = offAdv.plus(custAdv);
-    const totalExpensesAndCash = daPay
-      .plus(fuel)
+    const totalExpensesAndCash = fuel
       .plus(tollParking)
       .plus(other)
       .plus(da)
@@ -47,8 +44,7 @@ export function createFinanceHelpers(Decimal: typeof DecimalType) {
   }
 
   /**
-   * Exact Excel formula:
-   * NET BALANCE = OPENING BAL + (OFF ADV + CUST ADV) - (DA PAY + FUEL + TOLL/P + OTHER + DA + CASH JAMA)
+   * NET BALANCE = OPENING BAL + (OFF ADV + CUST ADV) - (FUEL + TOLL/P + OTHER + DA + CASH JAMA)
    */
   function calculateNetClosingBalance(
     openingBalance: DecimalType.Value,

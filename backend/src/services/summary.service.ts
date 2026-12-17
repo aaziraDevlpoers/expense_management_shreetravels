@@ -43,7 +43,6 @@ export async function getDriverSummaryData(options?: {
       _sum: {
         offAdv: true,
         custAdv: true,
-        daPay: true,
         fuel: true,
         tollParking: true,
         other: true,
@@ -58,7 +57,6 @@ export async function getDriverSummaryData(options?: {
   let totOpening = new Decimal(0);
   let totOffAdv = new Decimal(0);
   let totCustAdv = new Decimal(0);
-  let totDaPay = new Decimal(0);
   let totFuel = new Decimal(0);
   let totToll = new Decimal(0);
   let totOther = new Decimal(0);
@@ -72,7 +70,6 @@ export async function getDriverSummaryData(options?: {
     const opening = toDecimal(d.openingBalance.toString());
     const offAdv = toDecimal(g?._sum.offAdv?.toString());
     const custAdv = toDecimal(g?._sum.custAdv?.toString());
-    const daPay = toDecimal(g?._sum.daPay?.toString());
     const fuel = toDecimal(g?._sum.fuel?.toString());
     const tollParking = toDecimal(g?._sum.tollParking?.toString());
     const other = toDecimal(g?._sum.other?.toString());
@@ -81,7 +78,6 @@ export async function getDriverSummaryData(options?: {
     const netBalance = calculateNetClosingBalance(opening, {
       offAdv,
       custAdv,
-      daPay,
       fuel,
       tollParking,
       other,
@@ -93,7 +89,6 @@ export async function getDriverSummaryData(options?: {
     totOpening = totOpening.plus(opening);
     totOffAdv = totOffAdv.plus(offAdv);
     totCustAdv = totCustAdv.plus(custAdv);
-    totDaPay = totDaPay.plus(daPay);
     totFuel = totFuel.plus(fuel);
     totToll = totToll.plus(tollParking);
     totOther = totOther.plus(other);
@@ -110,7 +105,6 @@ export async function getDriverSummaryData(options?: {
       openingBal: opening.toFixed(2),
       offAdv: offAdv.toFixed(2),
       custAdv: custAdv.toFixed(2),
-      daPay: daPay.toFixed(2),
       fuel: fuel.toFixed(2),
       tollParking: tollParking.toFixed(2),
       other: other.toFixed(2),
@@ -127,7 +121,6 @@ export async function getDriverSummaryData(options?: {
       openingBal: totOpening.toFixed(2),
       offAdv: totOffAdv.toFixed(2),
       custAdv: totCustAdv.toFixed(2),
-      daPay: totDaPay.toFixed(2),
       fuel: totFuel.toFixed(2),
       tollParking: totToll.toFixed(2),
       other: totOther.toFixed(2),

@@ -34,7 +34,7 @@ ORM: Prisma (`backend/prisma/schema.prisma`) | Database: PostgreSQL
 - Index: `(status, registrationNumber)`.
 
 ### `TripEntry`
-- `id` (PK), `entryCode` (unique, e.g. `ENT-00001`), `date` (`Date`), `driverId` (FK -> `Driver`, Restrict), `vehicleId` (FK -> `Vehicle`, Restrict), `tripDetails`, `offAdv`, `custAdv`, `daPay`, `fuel`, `tollParking`, `other`, `da`, `cashJama`, `tripBalance`, `runningBalance` (all `Decimal(14,2)`), `remark`, `isReversed`, `reversedEntryId`, `createdById` (FK -> `User`, Restrict), `updatedById` (FK -> `User`, Restrict), `createdAt`, `updatedAt`.
+- `id` (PK), `entryCode` (unique, e.g. `ENT-00001`), `date` (`Date`), `driverId` (FK -> `Driver`, Restrict), `vehicleId` (FK -> `Vehicle`, Restrict), `tripDetails`, `offAdv`, `custAdv`, `startKm` (`Decimal(12,2)` odometer reading, non-financial), `fuel`, `tollParking`, `other`, `da`, `cashJama`, `tripBalance`, `runningBalance` (all financial fields `Decimal(14,2)`), `remark`, `isReversed`, `reversedEntryId`, `createdById` (FK -> `User`, Restrict), `updatedById` (FK -> `User`, Restrict), `createdAt`, `updatedAt`.
 - Indexes: `(driverId, date, createdAt)`, `(date)`, `(vehicleId)`, `(createdById)`.
 
 ### `AuditLog`

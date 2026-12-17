@@ -39,7 +39,6 @@ export async function listDrivers(req: Request, res: Response) {
       _sum: {
         offAdv: true,
         custAdv: true,
-        daPay: true,
         fuel: true,
         tollParking: true,
         other: true,
@@ -55,7 +54,6 @@ export async function listDrivers(req: Request, res: Response) {
       const totals = {
         offAdv: toDecimal(agg?._sum.offAdv?.toString()),
         custAdv: toDecimal(agg?._sum.custAdv?.toString()),
-        daPay: toDecimal(agg?._sum.daPay?.toString()),
         fuel: toDecimal(agg?._sum.fuel?.toString()),
         tollParking: toDecimal(agg?._sum.tollParking?.toString()),
         other: toDecimal(agg?._sum.other?.toString()),
@@ -71,7 +69,6 @@ export async function listDrivers(req: Request, res: Response) {
         totals: {
           offAdv: totals.offAdv.toFixed(2),
           custAdv: totals.custAdv.toFixed(2),
-          daPay: totals.daPay.toFixed(2),
           fuel: totals.fuel.toFixed(2),
           tollParking: totals.tollParking.toFixed(2),
           other: totals.other.toFixed(2),
@@ -197,7 +194,6 @@ export async function getDriverLedger(req: Request, res: Response) {
         _sum: {
           offAdv: true,
           custAdv: true,
-          daPay: true,
           fuel: true,
           tollParking: true,
           other: true,
@@ -210,7 +206,6 @@ export async function getDriverLedger(req: Request, res: Response) {
     const totals = {
       offAdv: toDecimal(allAgg._sum.offAdv?.toString()),
       custAdv: toDecimal(allAgg._sum.custAdv?.toString()),
-      daPay: toDecimal(allAgg._sum.daPay?.toString()),
       fuel: toDecimal(allAgg._sum.fuel?.toString()),
       tollParking: toDecimal(allAgg._sum.tollParking?.toString()),
       other: toDecimal(allAgg._sum.other?.toString()),
@@ -219,8 +214,7 @@ export async function getDriverLedger(req: Request, res: Response) {
     };
 
     const totalAdvances = totals.offAdv.plus(totals.custAdv);
-    const totalExpensesAndCash = totals.daPay
-      .plus(totals.fuel)
+    const totalExpensesAndCash = totals.fuel
       .plus(totals.tollParking)
       .plus(totals.other)
       .plus(totals.da)
@@ -247,7 +241,6 @@ export async function getDriverLedger(req: Request, res: Response) {
         totalOfficeAdvances: totals.offAdv.toFixed(2),
         totalCustomerAdvances: totals.custAdv.toFixed(2),
         totalAdvances: totalAdvances.toFixed(2),
-        totalDaPay: totals.daPay.toFixed(2),
         totalFuel: totals.fuel.toFixed(2),
         totalTollParking: totals.tollParking.toFixed(2),
         totalOther: totals.other.toFixed(2),
@@ -263,7 +256,7 @@ export async function getDriverLedger(req: Request, res: Response) {
           date: e.date.toISOString().slice(0, 10),
           offAdv: e.offAdv.toString(),
           custAdv: e.custAdv.toString(),
-          daPay: e.daPay.toString(),
+          startKm: e.startKm.toString(),
           fuel: e.fuel.toString(),
           tollParking: e.tollParking.toString(),
           other: e.other.toString(),

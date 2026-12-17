@@ -25,7 +25,7 @@ interface RecentEntry {
   tripDetails: string;
   offAdv: string;
   custAdv: string;
-  daPay: string;
+  startKm: string;
   fuel: string;
   tollParking: string;
   other: string;
@@ -57,7 +57,7 @@ export function QuickEntryForm({
   const [tripDetails, setTripDetails] = useState("");
   const [offAdv, setOffAdv] = useState("0");
   const [custAdv, setCustAdv] = useState("0");
-  const [daPay, setDaPay] = useState("0");
+  const [startKm, setStartKm] = useState("0");
   const [fuel, setFuel] = useState("0");
   const [tollParking, setTollParking] = useState("0");
   const [other, setOther] = useState("0");
@@ -106,10 +106,9 @@ export function QuickEntryForm({
       return Number.isFinite(parsed) ? parsed : 0;
     };
     const advances = n(offAdv) + n(custAdv);
-    const expenses =
-      n(daPay) + n(fuel) + n(tollParking) + n(other) + n(da) + n(cashJama);
+    const expenses = n(fuel) + n(tollParking) + n(other) + n(da) + n(cashJama);
     return Math.round((advances - expenses) * 100) / 100;
-  }, [offAdv, custAdv, daPay, fuel, tollParking, other, da, cashJama]);
+  }, [offAdv, custAdv, fuel, tollParking, other, da, cashJama]);
 
   function resetForm() {
     setDate(today);
@@ -118,7 +117,7 @@ export function QuickEntryForm({
     setTripDetails("");
     setOffAdv("0");
     setCustAdv("0");
-    setDaPay("0");
+    setStartKm("0");
     setFuel("0");
     setTollParking("0");
     setOther("0");
@@ -158,7 +157,7 @@ export function QuickEntryForm({
           tripDetails,
           offAdv,
           custAdv,
-          daPay,
+          startKm,
           fuel,
           tollParking,
           other,
@@ -305,7 +304,7 @@ export function QuickEntryForm({
             {[
               { label: "OFF ADV", val: offAdv, set: setOffAdv, hint: "Office advance (₹)" },
               { label: "CUST ADV", val: custAdv, set: setCustAdv, hint: "Customer advance (₹)" },
-              { label: "DA PAY", val: daPay, set: setDaPay, hint: "Daily allowance paid (₹)" },
+              { label: "START KM", val: startKm, set: setStartKm, hint: "Odometer start reading (km)" },
               { label: "FUEL", val: fuel, set: setFuel, hint: "Fuel expense (₹)" },
               { label: "TOLL/P", val: tollParking, set: setTollParking, hint: "Toll & parking (₹)" },
               { label: "OTHER", val: other, set: setOther, hint: "Other expenses (₹)" },

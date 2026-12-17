@@ -14,7 +14,6 @@ interface DashboardResponse {
     totalTripEntries: number;
     totalOfficeAdvances: string;
     totalCustomerAdvances: string;
-    totalDaPay: string;
     totalFuelExpenses: string;
     totalTollParking: string;
     totalOtherExpenses: string;
@@ -170,7 +169,6 @@ export default function DashboardPage() {
                   },
                   { label: "Office Advances", value: m.totalOfficeAdvances, isMoney: true },
                   { label: "Customer Advances", value: m.totalCustomerAdvances, isMoney: true },
-                  { label: "Total DA PAY", value: m.totalDaPay, isMoney: true },
                   { label: "Fuel Expenses", value: m.totalFuelExpenses, isMoney: true },
                   { label: "Toll / Parking", value: m.totalTollParking, isMoney: true },
                   { label: "Other Expenses", value: m.totalOtherExpenses, isMoney: true },

@@ -24,7 +24,6 @@ export interface DriverSummaryRow {
   openingBal: string;
   offAdv: string;
   custAdv: string;
-  daPay: string;
   fuel: string;
   tollParking: string;
   other: string;
@@ -33,4 +32,3 @@ export interface DriverSummaryRow {
   netBalance: string;
   tripCount: number;
 }
-

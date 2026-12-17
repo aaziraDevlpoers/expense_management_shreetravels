@@ -112,7 +112,7 @@ export async function importExcel(req: Request, res: Response) {
             tripDetails: row.tripDetails,
             offAdv: row.offAdv,
             custAdv: row.custAdv,
-            daPay: row.daPay,
+            startKm: row.startKm,
             fuel: row.fuel,
             tollParking: row.tollParking,
             other: row.other,
@@ -184,7 +184,6 @@ export async function exportExcel(req: Request, res: Response) {
         "OPENING BAL",
         "OFF ADV",
         "CUST ADV",
-        "DA PAY",
         "FUEL",
         "TOLL/P",
         "OTHER",
@@ -200,7 +199,6 @@ export async function exportExcel(req: Request, res: Response) {
           Number(r.openingBal),
           Number(r.offAdv),
           Number(r.custAdv),
-          Number(r.daPay),
           Number(r.fuel),
           Number(r.tollParking),
           Number(r.other),
@@ -208,7 +206,7 @@ export async function exportExcel(req: Request, res: Response) {
           Number(r.cashJama),
           Number(r.netBalance),
         ]);
-        for (let c = 2; c <= 11; c++) row.getCell(c).numFmt = "#,##0.00";
+        for (let c = 2; c <= 10; c++) row.getCell(c).numFmt = "#,##0.00";
       }
 
       const totalRow = sheet.addRow([
@@ -216,7 +214,6 @@ export async function exportExcel(req: Request, res: Response) {
         Number(data.totals.openingBal),
         Number(data.totals.offAdv),
         Number(data.totals.custAdv),
-        Number(data.totals.daPay),
         Number(data.totals.fuel),
         Number(data.totals.tollParking),
         Number(data.totals.other),
@@ -225,7 +222,7 @@ export async function exportExcel(req: Request, res: Response) {
         Number(data.totals.netBalance),
       ]);
       totalRow.font = { bold: true };
-      for (let c = 2; c <= 11; c++) totalRow.getCell(c).numFmt = "#,##0.00";
+      for (let c = 2; c <= 10; c++) totalRow.getCell(c).numFmt = "#,##0.00";
       sheet.columns.forEach((col) => (col.width = 16));
       sheet.getColumn(1).width = 24;
     } else if (type === "ledger" && driverId) {
@@ -259,7 +256,7 @@ export async function exportExcel(req: Request, res: Response) {
         "TRIP DETAILS",
         "OFF ADV",
         "CUST ADV",
-        "DA PAY",
+        "START KM",
         "FUEL",
         "TOLL/P",
         "OTHER",
@@ -295,7 +292,7 @@ export async function exportExcel(req: Request, res: Response) {
           sanitizeExcelCell(e.tripDetails),
           Number(e.offAdv),
           Number(e.custAdv),
-          Number(e.daPay),
+          Number(e.startKm),
           Number(e.fuel),
           Number(e.tollParking),
           Number(e.other),
@@ -339,7 +336,7 @@ export async function exportExcel(req: Request, res: Response) {
         "TRIP DETAILS",
         "OFF ADV",
         "CUST ADV",
-        "DA PAY",
+        "START KM",
         "FUEL",
         "TOLL/P",
         "OTHER",
@@ -360,7 +357,7 @@ export async function exportExcel(req: Request, res: Response) {
           sanitizeExcelCell(e.tripDetails),
           Number(e.offAdv),
           Number(e.custAdv),
-          Number(e.daPay),
+          Number(e.startKm),
           Number(e.fuel),
           Number(e.tollParking),
           Number(e.other),
@@ -438,7 +435,7 @@ export async function exportPdf(req: Request, res: Response) {
           "TRIP DETAILS",
           "OFF ADV",
           "CUST ADV",
-          "DA PAY",
+          "START KM",
           "FUEL",
           "TOLL/P",
           "OTHER",
@@ -453,7 +450,7 @@ export async function exportPdf(req: Request, res: Response) {
           e.tripDetails,
           formatINR(e.offAdv.toString()),
           formatINR(e.custAdv.toString()),
-          formatINR(e.daPay.toString()),
+          formatINR(e.startKm.toString()),
           formatINR(e.fuel.toString()),
           formatINR(e.tollParking.toString()),
           formatINR(e.other.toString()),
@@ -480,7 +477,6 @@ export async function exportPdf(req: Request, res: Response) {
           "OPENING BAL",
           "OFF ADV",
           "CUST ADV",
-          "DA PAY",
           "FUEL",
           "TOLL/P",
           "OTHER",
@@ -493,7 +489,6 @@ export async function exportPdf(req: Request, res: Response) {
           formatINR(r.openingBal),
           formatINR(r.offAdv),
           formatINR(r.custAdv),
-          formatINR(r.daPay),
           formatINR(r.fuel),
           formatINR(r.tollParking),
           formatINR(r.other),
@@ -506,7 +501,6 @@ export async function exportPdf(req: Request, res: Response) {
           formatINR(data.totals.openingBal),
           formatINR(data.totals.offAdv),
           formatINR(data.totals.custAdv),
-          formatINR(data.totals.daPay),
           formatINR(data.totals.fuel),
           formatINR(data.totals.tollParking),
           formatINR(data.totals.other),

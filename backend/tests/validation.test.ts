@@ -6,7 +6,7 @@ import {
 } from "@/validators/schemas";
 
 describe("Zod Validation Schemas", () => {
-  it("accepts valid trip entry with negative DA PAY", () => {
+  it("accepts valid trip entry with startKm", () => {
     const parsed = createTripEntrySchema.parse({
       date: "2026-12-02",
       driverId: "drv_1",
@@ -14,14 +14,14 @@ describe("Zod Validation Schemas", () => {
       tripDetails: "CO TO SASWAD RETURN - CR",
       offAdv: "800",
       custAdv: "0",
-      daPay: "-1191",
+      startKm: "45120",
       fuel: "454",
       tollParking: "0",
       other: "110",
       da: "400",
       cashJama: "0",
     });
-    expect(parsed.daPay).toBe("-1191");
+    expect(parsed.startKm).toBe("45120");
   });
 
   it("rejects trip entry update without audit reason", () => {

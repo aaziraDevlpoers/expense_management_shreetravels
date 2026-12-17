@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
-import { MoneyCell } from "@/components/MoneyCell";
+import { formatMoney, MoneyCell } from "@/components/MoneyCell";
 import { ArrowUpDown, Download, Search } from "lucide-react";
 
 interface MasterEntryRow {
@@ -13,7 +13,7 @@ interface MasterEntryRow {
   tripDetails: string;
   offAdv: string;
   custAdv: string;
-  daPay: string;
+  startKm: string;
   fuel: string;
   tollParking: string;
   other: string;
@@ -194,7 +194,7 @@ export default function MasterEntriesPage() {
                   <th className="px-2.5 py-2.5 text-left min-w-[200px]">TRIP DETAILS</th>
                   <th className="px-2.5 py-2.5 text-right whitespace-nowrap">OFF ADV</th>
                   <th className="px-2.5 py-2.5 text-right whitespace-nowrap">CUST ADV</th>
-                  <th className="px-2.5 py-2.5 text-right whitespace-nowrap">DA PAY</th>
+                  <th className="px-2.5 py-2.5 text-right whitespace-nowrap">START KM</th>
                   <th className="px-2.5 py-2.5 text-right whitespace-nowrap">FUEL</th>
                   <th className="px-2.5 py-2.5 text-right whitespace-nowrap">TOLL/P</th>
                   <th className="px-2.5 py-2.5 text-right whitespace-nowrap">OTHER</th>
@@ -238,7 +238,7 @@ export default function MasterEntriesPage() {
                       <td className="px-2.5 py-2">{e.tripDetails}</td>
                       <td className="px-2.5 py-2 text-right"><MoneyCell value={e.offAdv} /></td>
                       <td className="px-2.5 py-2 text-right"><MoneyCell value={e.custAdv} /></td>
-                      <td className="px-2.5 py-2 text-right"><MoneyCell value={e.daPay} /></td>
+                      <td className="px-2.5 py-2 text-right tabular-nums text-slate-600">{formatMoney(e.startKm)}</td>
                       <td className="px-2.5 py-2 text-right"><MoneyCell value={e.fuel} /></td>
                       <td className="px-2.5 py-2 text-right"><MoneyCell value={e.tollParking} /></td>
                       <td className="px-2.5 py-2 text-right"><MoneyCell value={e.other} /></td>
@@ -269,7 +269,7 @@ export default function MasterEntriesPage() {
                   <td colSpan={5} className="px-2.5 py-2.5">FILTERED TOTALS</td>
                   <td className="px-2.5 py-2.5 text-right"><MoneyCell value={totals.offAdv} /></td>
                   <td className="px-2.5 py-2.5 text-right"><MoneyCell value={totals.custAdv} /></td>
-                  <td className="px-2.5 py-2.5 text-right"><MoneyCell value={totals.daPay} /></td>
+                  <td className="px-2.5 py-2.5 text-right">—</td>
                   <td className="px-2.5 py-2.5 text-right"><MoneyCell value={totals.fuel} /></td>
                   <td className="px-2.5 py-2.5 text-right"><MoneyCell value={totals.tollParking} /></td>
                   <td className="px-2.5 py-2.5 text-right"><MoneyCell value={totals.other} /></td>

@@ -12,7 +12,7 @@ export interface ParsedImportRow {
   tripDetails: string;
   offAdv: string;
   custAdv: string;
-  daPay: string;
+  startKm: string;
   fuel: string;
   tollParking: string;
   other: string;
@@ -31,7 +31,6 @@ const REQUIRED_COLUMNS = [
   "TRIP DETAILS",
   "OFF ADV",
   "CUST ADV",
-  "DA PAY",
   "FUEL",
   "TOLL/P",
   "OTHER",
@@ -153,7 +152,9 @@ export async function parseMasterEntriesWorkbook(
 
     const offAdv = parseDecimalCell(get("OFF ADV"), "OFF ADV", errors);
     const custAdv = parseDecimalCell(get("CUST ADV"), "CUST ADV", errors);
-    const daPay = parseDecimalCell(get("DA PAY"), "DA PAY", errors);
+    const startKm = colIndexMap.has("START KM")
+      ? parseDecimalCell(get("START KM"), "START KM", errors)
+      : new Decimal(0);
     const fuel = parseDecimalCell(get("FUEL"), "FUEL", errors);
     const tollParking = parseDecimalCell(get("TOLL/P"), "TOLL/P", errors);
     const other = parseDecimalCell(get("OTHER"), "OTHER", errors);
@@ -164,7 +165,6 @@ export async function parseMasterEntriesWorkbook(
     const tripBalance = calculateTripBalance({
       offAdv,
       custAdv,
-      daPay,
       fuel,
       tollParking,
       other,
@@ -197,7 +197,7 @@ export async function parseMasterEntriesWorkbook(
       tripDetails,
       offAdv: offAdv.toFixed(2),
       custAdv: custAdv.toFixed(2),
-      daPay: daPay.toFixed(2),
+      startKm: startKm.toFixed(2),
       fuel: fuel.toFixed(2),
       tollParking: tollParking.toFixed(2),
       other: other.toFixed(2),

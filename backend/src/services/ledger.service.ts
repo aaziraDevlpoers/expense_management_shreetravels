@@ -38,7 +38,6 @@ export async function recalculateDriverLedger(
       id: true,
       offAdv: true,
       custAdv: true,
-      daPay: true,
       fuel: true,
       tollParking: true,
       other: true,
@@ -53,7 +52,6 @@ export async function recalculateDriverLedger(
     const tripBal = calculateTripBalance({
       offAdv: entry.offAdv.toString(),
       custAdv: entry.custAdv.toString(),
-      daPay: entry.daPay.toString(),
       fuel: entry.fuel.toString(),
       tollParking: entry.tollParking.toString(),
       other: entry.other.toString(),

@@ -33,7 +33,7 @@ describe("QuickEntryForm", () => {
     );
   });
 
-  it("shouldCalculateLiveTripBalancePreviewIncludingNegativeDaPay", async () => {
+  it("shouldCalculateLiveTripBalancePreviewWhileIgnoringStartKm", async () => {
     render(<QuickEntryForm showDriverPreview={false} />);
 
     await waitFor(() => {
@@ -41,14 +41,14 @@ describe("QuickEntryForm", () => {
     });
 
     const inputs = screen.getAllByRole("spinbutton");
-    // Order: OFF ADV, CUST ADV, DA PAY, FUEL, TOLL/P, OTHER, DA, CASH JAMA
+    // Order: OFF ADV, CUST ADV, START KM, FUEL, TOLL/P, OTHER, DA, CASH JAMA
     fireEvent.change(inputs[0], { target: { value: "800" } });
-    fireEvent.change(inputs[2], { target: { value: "-1191" } });
+    fireEvent.change(inputs[2], { target: { value: "45120" } }); // START KM should not affect ₹ balance
     fireEvent.change(inputs[3], { target: { value: "454" } });
     fireEvent.change(inputs[5], { target: { value: "110" } });
     fireEvent.change(inputs[6], { target: { value: "400" } });
 
-    expect(screen.getByText(/₹ 1,027/)).toBeInTheDocument();
+    expect(screen.getByText(/₹ -164/)).toBeInTheDocument();
   });
 
   it("shouldShowValidationErrorWhenSubmittingWithoutDriver", async () => {

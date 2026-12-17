@@ -135,7 +135,7 @@ model TripEntry {
   tripDetails     String
   offAdv          Decimal  @default(0) @db.Decimal(14, 2)
   custAdv         Decimal  @default(0) @db.Decimal(14, 2)
-  daPay           Decimal  @default(0) @db.Decimal(14, 2)
+  startKm         Decimal  @default(0) @db.Decimal(12, 2)
   fuel            Decimal  @default(0) @db.Decimal(14, 2)
   tollParking     Decimal  @default(0) @db.Decimal(14, 2)
   other           Decimal  @default(0) @db.Decimal(14, 2)

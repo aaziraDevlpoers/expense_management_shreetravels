@@ -13,8 +13,8 @@
 - **BPO**: Centralized access to **every** driver (no driver-to-BPO assignment system exists). Can view all drivers, ledgers, summaries, and master entries; add trip entries; edit/reverse historical entries (with mandatory audit reason); export Excel/PDF. Cannot access Admin-only routes (`/staff`, `/vehicles`, `/import`, `/audit`, `/settings` writes).
 - **Drivers**: Managed database records only — no login accounts.
 
-## Core Financial Rules (Excel Parity)
-- **Trip Balance**: `(OFF ADV + CUST ADV) - (DA PAY + FUEL + TOLL/P + OTHER + DA + CASH JAMA)`
+## Core Financial Rules
+- **Trip Balance**: `(OFF ADV + CUST ADV) - (FUEL + TOLL/P + OTHER + DA + CASH JAMA)` *(Note: `START KM` is an odometer reading and is excluded from financial calculations).*
 - **Running Balance**: `Opening Balance + Cumulative Trip Balances` (ordered by `date ASC, createdAt ASC, id ASC`).
 - **Balance Meaning**:
   - **Positive (`+`)**: Driver owes the agency money (**Driver owes us**).

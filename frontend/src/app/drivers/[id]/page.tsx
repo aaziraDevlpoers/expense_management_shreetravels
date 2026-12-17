@@ -27,7 +27,7 @@ interface LedgerEntry {
   tripDetails: string;
   offAdv: string;
   custAdv: string;
-  daPay: string;
+  startKm: string;
   fuel: string;
   tollParking: string;
   other: string;
@@ -61,7 +61,6 @@ interface DriverDetailResponse {
     totalOfficeAdvances: string;
     totalCustomerAdvances: string;
     totalAdvances: string;
-    totalDaPay: string;
     totalFuel: string;
     totalTollParking: string;
     totalOther: string;
@@ -113,7 +112,7 @@ export default function DriverLedgerPage() {
     tripDetails: "",
     offAdv: "0",
     custAdv: "0",
-    daPay: "0",
+    startKm: "0",
     fuel: "0",
     tollParking: "0",
     other: "0",
@@ -170,7 +169,7 @@ export default function DriverLedgerPage() {
       tripDetails: e.tripDetails,
       offAdv: e.offAdv,
       custAdv: e.custAdv,
-      daPay: e.daPay,
+      startKm: e.startKm,
       fuel: e.fuel,
       tollParking: e.tollParking,
       other: e.other,
@@ -426,7 +425,7 @@ export default function DriverLedgerPage() {
                     <th className="px-2.5 py-2.5 text-left min-w-[220px] border-r border-white/15">TRIP DETAILS</th>
                     <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">OFF ADV</th>
                     <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">CUST ADV</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">DA PAY</th>
+                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">START KM</th>
                     <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">FUEL</th>
                     <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">TOLL/P</th>
                     <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">OTHER</th>
@@ -480,7 +479,7 @@ export default function DriverLedgerPage() {
                         </td>
                         <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.offAdv} /></td>
                         <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.custAdv} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.daPay} /></td>
+                        <td className="px-2.5 py-2 text-right border-r border-slate-100 tabular-nums text-slate-600">{formatMoney(e.startKm)}</td>
                         <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.fuel} /></td>
                         <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.tollParking} /></td>
                         <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.other} /></td>
@@ -535,7 +534,7 @@ export default function DriverLedgerPage() {
                     <td colSpan={3} className="px-2.5 py-2.5">ALL-TIME DRIVER TOTALS</td>
                     <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalOfficeAdvances} /></td>
                     <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalCustomerAdvances} /></td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalDaPay} /></td>
+                    <td className="px-2.5 py-2.5 text-right">—</td>
                     <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalFuel} /></td>
                     <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalTollParking} /></td>
                     <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalOther} /></td>
@@ -637,7 +636,7 @@ export default function DriverLedgerPage() {
                 {[
                   ["OFF ADV", "offAdv"],
                   ["CUST ADV", "custAdv"],
-                  ["DA PAY", "daPay"],
+                  ["START KM", "startKm"],
                   ["FUEL", "fuel"],
                   ["TOLL/P", "tollParking"],
                   ["OTHER", "other"],

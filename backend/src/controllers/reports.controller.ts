@@ -54,7 +54,6 @@ export async function getDashboard(req: Request, res: Response) {
         _sum: {
           offAdv: true,
           custAdv: true,
-          daPay: true,
           fuel: true,
           tollParking: true,
           other: true,
@@ -87,7 +86,6 @@ export async function getDashboard(req: Request, res: Response) {
         totalTripEntries,
         totalOfficeAdvances: toDecimal(entrySums._sum.offAdv?.toString()).toFixed(2),
         totalCustomerAdvances: toDecimal(entrySums._sum.custAdv?.toString()).toFixed(2),
-        totalDaPay: toDecimal(entrySums._sum.daPay?.toString()).toFixed(2),
         totalFuelExpenses: toDecimal(entrySums._sum.fuel?.toString()).toFixed(2),
         totalTollParking: toDecimal(entrySums._sum.tollParking?.toString()).toFixed(2),
         totalOtherExpenses: toDecimal(entrySums._sum.other?.toString()).toFixed(2),
@@ -101,7 +99,7 @@ export async function getDashboard(req: Request, res: Response) {
         date: e.date.toISOString().slice(0, 10),
         offAdv: e.offAdv.toString(),
         custAdv: e.custAdv.toString(),
-        daPay: e.daPay.toString(),
+        startKm: e.startKm.toString(),
         fuel: e.fuel.toString(),
         tollParking: e.tollParking.toString(),
         other: e.other.toString(),
@@ -142,7 +140,6 @@ export async function getReports(req: Request, res: Response) {
           _sum: {
             offAdv: true,
             custAdv: true,
-            daPay: true,
             fuel: true,
             tollParking: true,
             other: true,
