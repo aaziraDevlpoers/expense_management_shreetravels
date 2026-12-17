@@ -1,0 +1,191 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  BPO
+}
+
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  REVERSE
+  OPENING_BALANCE_UPDATE
+  DRIVER_CREATE
+  DRIVER_UPDATE
+  VEHICLE_CREATE
+  VEHICLE_UPDATE
+  USER_CREATE
+  USER_UPDATE
+  IMPORT
+  SETTINGS_UPDATE
+  SESSION_REVOKE
+  LOGIN
+  LOGOUT
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String?  @unique
+  name         String
+  passwordHash String
+  role         UserRole @default(BPO)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  createdEntries      TripEntry[] @relation("TripEntryCreator")
+  updatedEntries      TripEntry[] @relation("TripEntryUpdater")
+  auditLogs           AuditLog[]
+
+  @@index([role, isActive])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, revokedAt, expiresAt])
+}
+
+model LoginAttempt {
+  id         String   @id @default(cuid())
+  identifier String
+  ipAddress  String
+  success    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([identifier, ipAddress, createdAt])
+}
+
+model Driver {
+  id             String       @id @default(cuid())
+  driverCode     String       @unique
+  name           String       @unique
+  contactNumber  String
+  address        String?
+  joiningDate    DateTime     @db.Date
+  openingBalance Decimal      @default(0) @db.Decimal(14, 2)
+  status         RecordStatus @default(ACTIVE)
+  remarks        String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  tripEntries TripEntry[]
+
+  @@index([status, name])
+}
+
+model Vehicle {
+  id                 String       @id @default(cuid())
+  vehicleCode        String       @unique
+  registrationNumber String       @unique
+  vehicleType        String
+  status             RecordStatus @default(ACTIVE)
+  details            String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  tripEntries TripEntry[]
+
+  @@index([status, registrationNumber])
+}
+
+model TripEntry {
+  id              String   @id @default(cuid())
+  entryCode       String   @unique
+  date            DateTime @db.Date
+  driverId        String
+  driver          Driver   @relation(fields: [driverId], references: [id], onDelete: Restrict)
+  vehicleId       String
+  vehicle         Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  tripDetails     String
+  offAdv          Decimal  @default(0) @db.Decimal(14, 2)
+  custAdv         Decimal  @default(0) @db.Decimal(14, 2)
+  daPay           Decimal  @default(0) @db.Decimal(14, 2)
+  fuel            Decimal  @default(0) @db.Decimal(14, 2)
+  tollParking     Decimal  @default(0) @db.Decimal(14, 2)
+  other           Decimal  @default(0) @db.Decimal(14, 2)
+  da              Decimal  @default(0) @db.Decimal(14, 2)
+  cashJama        Decimal  @default(0) @db.Decimal(14, 2)
+  tripBalance     Decimal  @default(0) @db.Decimal(14, 2)
+  runningBalance  Decimal  @default(0) @db.Decimal(14, 2)
+  remark          String?
+  isReversed      Boolean  @default(false)
+  reversedEntryId String?
+  createdById     String
+  createdBy       User     @relation("TripEntryCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById     String
+  updatedBy       User     @relation("TripEntryUpdater", fields: [updatedById], references: [id], onDelete: Restrict)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  auditLogs AuditLog[]
+
+  @@index([driverId, date, createdAt])
+  @@index([date])
+  @@index([vehicleId])
+  @@index([createdById])
+}
+
+model AuditLog {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  userName       String
+  userRole       UserRole
+  action         AuditAction
+  entityType     String
+  entityId       String
+  tripEntryId    String?
+  tripEntry      TripEntry?  @relation(fields: [tripEntryId], references: [id], onDelete: SetNull)
+  previousValues Json?
+  updatedValues  Json?
+  reason         String?
+  createdAt      DateTime    @default(now())
+
+  @@index([entityType, entityId])
+  @@index([tripEntryId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model AppSetting {
+  key         String   @id
+  value       String
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #f4f6fa;
+    color: #0f172a;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spreadsheet-grade sticky header and crisp borders */
+.ledger-table th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}

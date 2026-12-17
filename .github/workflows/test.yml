@@ -1,0 +1,68 @@
+name: Automated Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: driver_hisob_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/driver_hisob_test?schema=public
+      SESSION_SECRET: ci-only-session-secret-at-least-32-chars-long-0001
+      NODE_ENV: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix backend ci
+          npm --prefix frontend ci
+
+      - name: Generate Prisma client and push test schema
+        run: |
+          cat << 'EOF' > backend/.env.test
+          DATABASE_URL="${{ env.DATABASE_URL }}"
+          SESSION_SECRET="${{ env.SESSION_SECRET }}"
+          SESSION_TTL_HOURS="12"
+          COOKIE_SECURE="false"
+          COOKIE_SAME_SITE="lax"
+          LOGIN_MAX_ATTEMPTS="5"
+          LOGIN_WINDOW_MINUTES="15"
+          FRONTEND_ORIGIN="http://localhost:3000"
+          NODE_ENV="test"
+          EOF
+          npm --prefix backend run db:generate
+          npx --prefix backend prisma db push --skip-generate
+
+      - name: Run unit & API integration tests with coverage
+        run: npm run test:coverage
+
+      - name: Install Playwright Chromium & run E2E tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e

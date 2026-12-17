@@ -1,0 +1,85 @@
+{
+  "project": "Driver Hisob — Driver Expense Tracking & Audit Management System",
+  "architecture": {
+    "frontend": "Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4 (port 3000)",
+    "backend": "Express, Node.js, TypeScript, Prisma ORM, PostgreSQL (port 4000)",
+    "shared": "Shared TypeScript interfaces and decimal.js financial calculation helpers"
+  },
+  "formulas": {
+    "tripBalance": "(OFF ADV + CUST ADV) - (DA PAY + FUEL + TOLL/P + OTHER + DA + CASH JAMA)",
+    "runningBalance": "Opening Balance + Cumulative Trip Balances",
+    "balanceMeaning": {
+      "positive": "Driver owes us",
+      "negative": "We owe driver",
+      "zero": "Settled"
+    }
+  },
+  "models": [
+    "User",
+    "Session",
+    "PasswordResetToken",
+    "LoginAttempt",
+    "Driver",
+    "Vehicle",
+    "TripEntry",
+    "AuditLog",
+    "AppSetting"
+  ],
+  "endpoints": {
+    "health": ["GET /api/health"],
+    "auth": [
+      "POST /api/auth/login",
+      "POST /api/auth/logout",
+      "GET /api/auth/me",
+      "POST /api/auth/change-password",
+      "POST /api/auth/forgot-password",
+      "POST /api/auth/reset-password"
+    ],
+    "users": [
+      "GET /api/users",
+      "POST /api/users",
+      "PATCH /api/users/:id",
+      "DELETE /api/users/:id",
+      "POST /api/users/:id/revoke-session"
+    ],
+    "drivers": [
+      "GET /api/drivers",
+      "POST /api/drivers",
+      "GET /api/drivers/:id",
+      "PATCH /api/drivers/:id",
+      "DELETE /api/drivers/:id"
+    ],
+    "vehicles": [
+      "GET /api/vehicles",
+      "POST /api/vehicles",
+      "PATCH /api/vehicles/:id",
+      "DELETE /api/vehicles/:id"
+    ],
+    "entries": [
+      "GET /api/entries",
+      "POST /api/entries",
+      "GET /api/entries/:id",
+      "PATCH /api/entries/:id",
+      "POST /api/entries/:id/reverse"
+    ],
+    "reportingAndAdmin": [
+      "GET /api/summary",
+      "GET /api/dashboard",
+      "GET /api/reports",
+      "GET /api/audit",
+      "GET /api/settings",
+      "PATCH /api/settings",
+      "POST /api/import/excel",
+      "GET /api/export/excel",
+      "GET /api/export/pdf"
+    ]
+  },
+  "docsFiles": [
+    "docs/api_reference.md",
+    "docs/project_context.md",
+    "docs/db_schema.md",
+    "docs/changes.md",
+    "docs/debug.md",
+    "docs/project_reference.json"
+  ]
+}

@@ -1,0 +1,39 @@
+# Changelog — Driver Hisob
+
+1. **Initial Full-Stack System**:
+   - Implemented Next.js App Router + Prisma + PostgreSQL system matching all 5 sheets of `Driver Hisob - Master Sheet Template.xlsx` (`Quick_Entry_Form`, `Master_Entries`, `Lists`, `Single_Driver_Ledger`, `Driver_Summary`).
+   - Added `decimal.js` financial engine, row-level `FOR UPDATE` ledger recalculation, Excel import/export, PDF export, Audit Logs, and Admin/BPO dashboards.
+   - Added unit tests (`vitest`) for financial parity, Zod validation, and Excel import validation/duplicate detection.
+
+2. **Database Seeds**:
+   - Added `prisma/seed.ts` (`admin`, `bpo1`, default `AppSetting` records).
+   - Added `prisma/seed-demo.ts` (10 drivers, 8 vehicles, `bpo2`, 12 trip entries, 14 audit logs for testing).
+
+3. **Frontend / Backend / Shared Restructuring**:
+   - Separated codebase into `frontend/` (Next.js on port `3000`), `backend/` (Express + Prisma on port `4000`), and `shared/` (`types` + `createFinanceHelpers`).
+   - Configured Next.js `/api/*` rewrite proxy to `BACKEND_URL`.
+
+4. **Navigation Performance & Security Hardening**:
+   - Cached authenticated user in `AppShell.tsx` to eliminate the page-switch `"Loading workspace..."` waterfall.
+   - Added `helmet`, global `/api` rate limiting, `TRUST_PROXY` support, per-username + per-IP login rate limiting, production `SESSION_SECRET` enforcement, Excel formula injection sanitization, and `.xlsx` ZIP magic-byte upload validation; upgraded `multer` to `^2.0.0`.
+
+5. **Admin CRUD, CORS & Auth UX**:
+   - Added Admin `DELETE` endpoints and UI buttons (with `409` protection if financial/audit history exists) for Drivers, Vehicles, and BPO Staff.
+   - Added multi-origin CORS (`FRONTEND_ORIGIN`) and `COOKIE_SAME_SITE="none"` support.
+   - Added **Show Password** toggles, **Forgot Password** (`/forgot-password`), **Reset Password** (`/reset-password`), and logged-in **Change Password** modal (`AppShell.tsx`) backed by `PasswordResetToken`.
+   - Added explicit balance meaning labels (`Driver owes us` / `We owe driver` / `Settled`).
+
+6. **Workspace Cleanup**:
+   - Removed duplicate `docs/API.md` (superseded by `docs/api_reference.md`), unused frontend scaffold files (`AuthContext.tsx`, `useAuth.ts`, `services/api.ts`, `utils/format.ts`), and leftover pre-restructure root `.next/` and `node_modules/` folders.
+   - Added `import "dotenv/config"` to `backend/prisma/seed.ts` and `backend/prisma/seed-demo.ts` so `.env` variables (`DATABASE_URL`, `SEED_ADMIN_PASSWORD`, `SEED_BPO_PASSWORD`) always load when run via `tsx`.
+
+7. **Automated Testing & CI Suite**:
+   - Added isolated PostgreSQL test database (`driver_hisob_test`, `backend/.env.test`, `backend/tests/helpers/test-db.ts`) and `app.ts` / `server.ts` split for Supertest.
+   - Added backend API integration tests (`auth.integration.test.ts`, `rbac-and-crud.integration.test.ts`, `ledger-and-audit.integration.test.ts`) and security helper unit tests.
+   - Added frontend component tests (`MoneyCell.test.tsx`, `QuickEntryForm.test.tsx`) with Vitest + Testing Library, fixing missing `getBalanceMeaning` / `showLabel` exports and `React` import in `MoneyCell.tsx`.
+   - Added Playwright E2E suite (`e2e/app.spec.ts`) and GitHub Actions workflow (`.github/workflows/test.yml`).
+   - Fixed `backend/package.json` `start` script path to `node dist/backend/src/server.js`.
+   - Added `driver_hisob_test` safety guard in `backend/tests/helpers/test-db.ts` and set `reuseExistingServer: false` in `playwright.config.ts` so tests can never truncate the dev database.
+   - Isolated Playwright E2E tests onto dedicated ports (`3001`/`4001`) and added a `NODE_ENV === "test"` DB guard in `backend/src/app.ts`.
+   - Added wildcard `FRONTEND_ORIGIN` matching and automatic `https://*.trycloudflare.com` allowance in non-production mode for Cloudflare Tunnel previews.
+   - Updated single-active-session policy so logging in from a new device automatically revokes/logs out the previous active device instead of blocking with `409`.
