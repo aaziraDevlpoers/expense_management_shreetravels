@@ -536,25 +536,25 @@ export function QuickEntryForm({
                 </span>
               )}
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs">
-                <thead className="border-b border-slate-200 text-[11px] font-semibold">
+            <div className="overflow-hidden">
+              <table className="w-full text-[11px]">
+                <thead className="border-b border-slate-200 text-[10px] font-semibold">
                   <tr>
-                    <th className="px-3 py-2.5 text-left bg-slate-50 text-slate-600">DATE</th>
+                    <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">DATE</th>
                     {!driverId && (
-                      <th className="px-3 py-2.5 text-left bg-slate-50 text-slate-600">DRIVER</th>
+                      <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">DRIVER</th>
                     )}
-                    <th className="px-3 py-2.5 text-left bg-slate-50 text-slate-600">CAR</th>
-                    <th className="px-3 py-2.5 text-left bg-slate-50 text-slate-600">TRIP DETAILS</th>
-                    <th className="px-3 py-2.5 text-right bg-emerald-50 text-emerald-800">OFF ADV</th>
-                    <th className="px-3 py-2.5 text-right bg-emerald-50 text-emerald-800">CUST ADV</th>
-                    <th className="px-3 py-2.5 text-right bg-slate-50 text-slate-700">START KM</th>
-                    <th className="px-3 py-2.5 text-right bg-rose-50 text-rose-800">FUEL</th>
-                    <th className="px-3 py-2.5 text-right bg-rose-50 text-rose-800">TOLL/P</th>
-                    <th className="px-3 py-2.5 text-right bg-rose-50 text-rose-800">OTHER</th>
-                    <th className="px-3 py-2.5 text-right bg-rose-50 text-rose-800">DA</th>
-                    <th className="px-3 py-2.5 text-right bg-blue-50 text-blue-800">CASH JAMA</th>
-                    <th className="px-3 py-2.5 text-right bg-slate-50 text-slate-800">TOTAL</th>
+                    <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">CAR</th>
+                    <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">TRIP DETAILS</th>
+                    <th className="px-2 py-2 text-right bg-emerald-50 text-emerald-800">OFF ADV</th>
+                    <th className="px-2 py-2 text-right bg-emerald-50 text-emerald-800">CUST ADV</th>
+                    <th className="px-2 py-2 text-right bg-slate-50 text-slate-700">START KM</th>
+                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">FUEL</th>
+                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">TOLL/P</th>
+                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">OTHER</th>
+                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">DA</th>
+                    <th className="px-2 py-2 text-right bg-blue-50 text-blue-800">CASH JAMA</th>
+                    <th className="px-2 py-2 text-right bg-slate-50 text-slate-800">TOTAL</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -570,25 +570,25 @@ export function QuickEntryForm({
                   ) : (
                     recentEntries.map((r) => (
                       <tr key={r.id} className="hover:bg-slate-50">
-                        <td className="px-3 py-2.5 whitespace-nowrap">{r.date}</td>
+                        <td className="px-2 py-2 whitespace-nowrap">{r.date}</td>
                         {!driverId && (
-                          <td className="px-3 py-2.5 whitespace-nowrap font-medium text-slate-700">
+                          <td className="px-2 py-2 font-medium text-slate-700 break-words">
                             {r.driver?.name ?? "—"}
                           </td>
                         )}
-                        <td className="px-3 py-2.5 whitespace-nowrap">{r.vehicle.registrationNumber}</td>
-                        <td className="px-3 py-2.5 max-w-xs truncate">{r.tripDetails}</td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.offAdv} /></td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.custAdv} /></td>
-                        <td className="px-3 py-2.5 text-right tabular-nums text-slate-700">
+                        <td className="px-2 py-2">{r.vehicle.registrationNumber}</td>
+                        <td className="px-2 py-2 break-words">{r.tripDetails}</td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.offAdv} /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.custAdv} /></td>
+                        <td className="px-2 py-2 text-right tabular-nums text-slate-700">
                           {formatMoney(r.startKm)}
                         </td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.fuel} /></td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.tollParking} /></td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.other} /></td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.da} /></td>
-                        <td className="px-3 py-2.5 text-right"><MoneyCell value={r.cashJama} /></td>
-                        <td className="px-3 py-2.5 text-right">
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.fuel} /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.tollParking} /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.other} /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.da} /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.cashJama} /></td>
+                        <td className="px-2 py-2 text-right">
                           <MoneyCell value={r.tripBalance} highlightSign />
                         </td>
                       </tr>

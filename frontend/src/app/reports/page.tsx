@@ -153,7 +153,7 @@ export default function ReportsPage() {
             Generating report...
           </div>
         ) : tab === "driver" ? (
-          <div className="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             <table className="w-full text-xs">
               <thead className="bg-[#234675] text-white">
                 <tr>
@@ -190,7 +190,7 @@ export default function ReportsPage() {
             </table>
           </div>
         ) : tab === "vehicle" ? (
-          <div className="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             <table className="w-full text-xs">
               <thead className="bg-[#234675] text-white">
                 <tr>
@@ -227,7 +227,7 @@ export default function ReportsPage() {
             </table>
           </div>
         ) : tab === "date" ? (
-          <div className="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             <table className="w-full text-xs">
               <thead className="bg-[#234675] text-white">
                 <tr>
@@ -262,7 +262,7 @@ export default function ReportsPage() {
             </table>
           </div>
         ) : (
-          <div className="bg-white rounded-lg border border-slate-200 overflow-x-auto">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             {data.bpoActivity.length === 0 ? (
               <div className="p-8 text-center text-xs text-slate-500">
                 BPO employee activity metrics are available to Admin accounts only.

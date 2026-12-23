@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { formatMoney, MoneyCell } from "@/components/MoneyCell";
+import { CopyEntryButton } from "@/components/CopyEntryButton";
 import { QuickEntryForm } from "@/components/QuickEntryForm";
 import {
   ArrowLeft,
@@ -416,38 +417,38 @@ export default function DriverLedgerPage() {
 
           {/* Spreadsheet Ledger Table */}
           <div className="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto max-h-[65vh]">
-              <table className="w-full text-xs ledger-table border-collapse">
+            <div className="max-h-[65vh] overflow-y-auto">
+              <table className="w-full text-[11px] ledger-table border-collapse">
                 <thead>
-                  <tr className="bg-[#4B5C92] text-white">
-                    <th className="px-2.5 py-2.5 text-left whitespace-nowrap border-r border-white/15">DATE</th>
-                    <th className="px-2.5 py-2.5 text-left whitespace-nowrap border-r border-white/15">CAR</th>
-                    <th className="px-2.5 py-2.5 text-left min-w-[220px] border-r border-white/15">TRIP DETAILS</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">OFF ADV</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">CUST ADV</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">START KM</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">FUEL</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">TOLL/P</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">OTHER</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">DA</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">CASH JAMA</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">TRIP BALANCE</th>
-                    <th className="px-2.5 py-2.5 text-right whitespace-nowrap border-r border-white/15">RUNNING BALANCE</th>
-                    <th className="px-2.5 py-2.5 text-left min-w-[140px] border-r border-white/15">REMARK</th>
-                    <th className="px-2.5 py-2.5 text-center whitespace-nowrap">ACTIONS</th>
+                  <tr className="bg-[#4B5C92] text-white leading-tight">
+                    <th className="px-1.5 py-2 text-left border-r border-white/15">DATE</th>
+                    <th className="px-1.5 py-2 text-left border-r border-white/15">CAR</th>
+                    <th className="px-1.5 py-2 text-left border-r border-white/15">TRIP DETAILS</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">OFF ADV</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">CUST ADV</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">START KM</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">FUEL</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">TOLL/P</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">OTHER</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">DA</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">CASH JAMA</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">TRIP BAL</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15">RUN BAL</th>
+                    <th className="px-1.5 py-2 text-left border-r border-white/15">REMARK</th>
+                    <th className="px-1.5 py-2 text-center">ACTIONS</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {/* Opening Balance Row */}
                   <tr className="bg-[#f0f3f8] font-semibold">
-                    <td className="px-2.5 py-2 border-r border-slate-200">—</td>
-                    <td className="px-2.5 py-2 border-r border-slate-200">—</td>
-                    <td className="px-2.5 py-2 border-r border-slate-200">OPENING BALANCE</td>
-                    <td colSpan={9} className="px-2.5 py-2 border-r border-slate-200"></td>
-                    <td className="px-2.5 py-2 text-right border-r border-slate-200">
+                    <td className="px-1.5 py-1.5 border-r border-slate-200">—</td>
+                    <td className="px-1.5 py-1.5 border-r border-slate-200">—</td>
+                    <td className="px-1.5 py-1.5 border-r border-slate-200">OPENING BALANCE</td>
+                    <td colSpan={9} className="px-1.5 py-1.5 border-r border-slate-200"></td>
+                    <td className="px-1.5 py-1.5 text-right border-r border-slate-200">
                       <MoneyCell value={s.openingBalance} highlightSign />
                     </td>
-                    <td colSpan={2} className="px-2.5 py-2"></td>
+                    <td colSpan={2} className="px-1.5 py-1.5"></td>
                   </tr>
 
                   {entries.length === 0 ? (
@@ -464,37 +465,37 @@ export default function DriverLedgerPage() {
                           e.isReversed ? "bg-rose-50/40 text-slate-500" : ""
                         }`}
                       >
-                        <td className="px-2.5 py-2 whitespace-nowrap border-r border-slate-100">
+                        <td className="px-1.5 py-1.5 whitespace-nowrap border-r border-slate-100">
                           {e.date}
                         </td>
-                        <td className="px-2.5 py-2 whitespace-nowrap font-medium border-r border-slate-100">
+                        <td className="px-1.5 py-1.5 font-medium border-r border-slate-100">
                           {e.vehicle.registrationNumber}
                         </td>
-                        <td className="px-2.5 py-2 border-r border-slate-100">
+                        <td className="px-1.5 py-1.5 border-r border-slate-100 break-words">
                           <div className="font-medium text-slate-800">{e.tripDetails}</div>
                           <div className="text-[10px] text-slate-400">
                             {e.entryCode} • By {e.createdBy.name}
                             {e.isReversed && " • REVERSED"}
                           </div>
                         </td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.offAdv} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.custAdv} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100 tabular-nums text-slate-600">{formatMoney(e.startKm)}</td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.fuel} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.tollParking} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.other} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.da} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100"><MoneyCell value={e.cashJama} /></td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100 bg-slate-50/60">
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.offAdv} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.custAdv} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100 tabular-nums text-slate-600">{formatMoney(e.startKm)}</td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.fuel} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.tollParking} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.other} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.da} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100"><MoneyCell value={e.cashJama} /></td>
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100 bg-slate-50/60">
                           <MoneyCell value={e.tripBalance} highlightSign />
                         </td>
-                        <td className="px-2.5 py-2 text-right border-r border-slate-100 bg-[#f8faff]">
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100 bg-[#f8faff]">
                           <MoneyCell value={e.runningBalance} highlightSign />
                         </td>
-                        <td className="px-2.5 py-2 text-slate-600 border-r border-slate-100">
+                        <td className="px-1.5 py-1.5 text-slate-600 border-r border-slate-100 break-words">
                           {e.remark || "—"}
                         </td>
-                        <td className="px-2.5 py-2 whitespace-nowrap text-center space-x-1">
+                        <td className="px-1.5 py-1.5 whitespace-nowrap text-center space-x-0.5">
                           {!e.isReversed && (
                             <>
                               <button
@@ -524,6 +525,26 @@ export default function DriverLedgerPage() {
                           >
                             <History className="w-3.5 h-3.5" />
                           </button>
+                          <CopyEntryButton
+                            entry={{
+                              entryCode: e.entryCode,
+                              date: e.date,
+                              driverName: data.driver.name,
+                              vehicleReg: e.vehicle.registrationNumber,
+                              tripDetails: e.tripDetails,
+                              offAdv: e.offAdv,
+                              custAdv: e.custAdv,
+                              startKm: e.startKm,
+                              fuel: e.fuel,
+                              tollParking: e.tollParking,
+                              other: e.other,
+                              da: e.da,
+                              cashJama: e.cashJama,
+                              tripBalance: e.tripBalance,
+                              runningBalance: e.runningBalance,
+                              remark: e.remark,
+                            }}
+                          />
                         </td>
                       </tr>
                     ))
@@ -531,17 +552,17 @@ export default function DriverLedgerPage() {
                 </tbody>
                 <tfoot className="bg-[#D8E2F8] font-bold text-slate-900 border-t-2 border-slate-300">
                   <tr>
-                    <td colSpan={3} className="px-2.5 py-2.5">ALL-TIME DRIVER TOTALS</td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalOfficeAdvances} /></td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalCustomerAdvances} /></td>
-                    <td className="px-2.5 py-2.5 text-right">—</td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalFuel} /></td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalTollParking} /></td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalOther} /></td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalDa} /></td>
-                    <td className="px-2.5 py-2.5 text-right"><MoneyCell value={s.totalCashJama} /></td>
-                    <td className="px-2.5 py-2.5 text-right">—</td>
-                    <td className="px-2.5 py-2.5 text-right">
+                    <td colSpan={3} className="px-1.5 py-2">ALL-TIME DRIVER TOTALS</td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalOfficeAdvances} /></td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalCustomerAdvances} /></td>
+                    <td className="px-1.5 py-2 text-right">—</td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalFuel} /></td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalTollParking} /></td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalOther} /></td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalDa} /></td>
+                    <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalCashJama} /></td>
+                    <td className="px-1.5 py-2 text-right">—</td>
+                    <td className="px-1.5 py-2 text-right">
                       <MoneyCell value={s.netClosingBalance} highlightSign />
                     </td>
                     <td colSpan={2}></td>

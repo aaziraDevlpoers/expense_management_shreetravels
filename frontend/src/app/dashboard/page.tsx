@@ -234,7 +234,7 @@ export default function DashboardPage() {
                     Full Summary
                   </Link>
                 </div>
-                <div className="overflow-x-auto max-h-96">
+                <div className="max-h-96 overflow-y-auto">
                   <table className="w-full text-xs">
                     <thead className="bg-slate-100 text-slate-700 sticky top-0">
                       <tr>
@@ -279,7 +279,7 @@ export default function DashboardPage() {
                     Master Entries
                   </Link>
                 </div>
-                <div className="overflow-x-auto max-h-96">
+                <div className="max-h-96 overflow-y-auto">
                   <table className="w-full text-xs">
                     <thead className="bg-slate-100 text-slate-700 sticky top-0">
                       <tr>
@@ -336,7 +336,7 @@ export default function DashboardPage() {
                     View All Audit Logs
                   </Link>
                 </div>
-                <div className="overflow-x-auto">
+                <div className="overflow-hidden">
                   <table className="w-full text-xs">
                     <thead className="bg-slate-100 text-slate-700">
                       <tr>

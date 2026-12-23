@@ -159,7 +159,7 @@ export default function ExcelImportPage() {
               )}
             </div>
 
-            <div className="overflow-x-auto max-h-[55vh]">
+            <div className="max-h-[55vh] overflow-y-auto">
               <table className="w-full text-xs">
                 <thead className="bg-[#234675] text-white sticky top-0">
                   <tr>

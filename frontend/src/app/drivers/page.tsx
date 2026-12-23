@@ -182,7 +182,7 @@ export default function DriversPage() {
 
         {/* Table */}
         <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
-          <div className="overflow-x-auto">
+          <div className="overflow-hidden">
             <table className="w-full text-xs">
               <thead className="bg-[#234675] text-white">
                 <tr>

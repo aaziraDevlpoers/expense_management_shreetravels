@@ -108,20 +108,20 @@ export default function DriverSummaryPage() {
         </div>
 
         <div className="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse">
+          <div className="overflow-hidden">
+            <table className="w-full text-[11px] border-collapse">
               <thead>
-                <tr className="bg-[#234675] text-white">
-                  <th className="px-3 py-2.5 text-left">DRIVER NAME</th>
-                  <th className="px-3 py-2.5 text-right">OPENING BAL</th>
-                  <th className="px-3 py-2.5 text-right">OFF ADV</th>
-                  <th className="px-3 py-2.5 text-right">CUST ADV</th>
-                  <th className="px-3 py-2.5 text-right">FUEL</th>
-                  <th className="px-3 py-2.5 text-right">TOLL/P</th>
-                  <th className="px-3 py-2.5 text-right">OTHER</th>
-                  <th className="px-3 py-2.5 text-right">DA</th>
-                  <th className="px-3 py-2.5 text-right">CASH JAMA</th>
-                  <th className="px-3 py-2.5 text-right">NET BALANCE</th>
+                <tr className="bg-[#234675] text-white leading-tight">
+                  <th className="px-2 py-2 text-left">DRIVER NAME</th>
+                  <th className="px-2 py-2 text-right">OPENING BAL</th>
+                  <th className="px-2 py-2 text-right">OFF ADV</th>
+                  <th className="px-2 py-2 text-right">CUST ADV</th>
+                  <th className="px-2 py-2 text-right">FUEL</th>
+                  <th className="px-2 py-2 text-right">TOLL/P</th>
+                  <th className="px-2 py-2 text-right">OTHER</th>
+                  <th className="px-2 py-2 text-right">DA</th>
+                  <th className="px-2 py-2 text-right">CASH JAMA</th>
+                  <th className="px-2 py-2 text-right">NET BALANCE</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
@@ -140,7 +140,7 @@ export default function DriverSummaryPage() {
                 ) : (
                   rows.map((r) => (
                     <tr key={r.driverId} className="hover:bg-slate-50">
-                      <td className="px-3 py-2.5 font-semibold whitespace-nowrap">
+                      <td className="px-2 py-2 font-semibold break-words">
                         <Link
                           href={`/drivers/${r.driverId}`}
                           className="text-[#234675] hover:underline"
@@ -148,15 +148,15 @@ export default function DriverSummaryPage() {
                           {r.driverName}
                         </Link>
                       </td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.openingBal} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.offAdv} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.custAdv} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.fuel} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.tollParking} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.other} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.da} /></td>
-                      <td className="px-3 py-2.5 text-right"><MoneyCell value={r.cashJama} /></td>
-                      <td className="px-3 py-2.5 text-right bg-slate-50">
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.openingBal} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.offAdv} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.custAdv} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.fuel} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.tollParking} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.other} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.da} /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.cashJama} /></td>
+                      <td className="px-2 py-2 text-right bg-slate-50">
                         <MoneyCell value={r.netBalance} highlightSign showLabel />
                       </td>
                     </tr>
@@ -165,16 +165,16 @@ export default function DriverSummaryPage() {
               </tbody>
               <tfoot className="bg-[#D8E2F8] font-bold text-slate-900 border-t-2 border-slate-300">
                 <tr>
-                  <td className="px-3 py-2.5">TOTAL ({rows.length} drivers)</td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.openingBal} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.offAdv} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.custAdv} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.fuel} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.tollParking} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.other} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.da} /></td>
-                  <td className="px-3 py-2.5 text-right"><MoneyCell value={totals.cashJama} /></td>
-                  <td className="px-3 py-2.5 text-right">
+                  <td className="px-2 py-2">TOTAL ({rows.length} drivers)</td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.openingBal} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.offAdv} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.custAdv} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.fuel} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.tollParking} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.other} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.da} /></td>
+                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.cashJama} /></td>
+                  <td className="px-2 py-2 text-right">
                     <MoneyCell value={totals.netBalance} highlightSign />
                   </td>
                 </tr>
