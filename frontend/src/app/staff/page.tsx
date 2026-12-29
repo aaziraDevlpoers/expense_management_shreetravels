@@ -209,7 +209,7 @@ export default function StaffPage() {
       )}
       <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
         <table className="w-full text-xs">
-          <thead className="bg-[#234675] text-white">
+          <thead className="bg-[var(--color-sidebar)] text-white">
             <tr>
               <th className="px-3 py-2.5 text-left">Name</th>
               <th className="px-3 py-2.5 text-left">Username</th>
@@ -307,7 +307,7 @@ export default function StaffPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 {editing ? `Edit Account — @${editing.username}` : "Create Staff Account"}
               </h3>
@@ -435,7 +435,7 @@ export default function StaffPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
+                  className="px-4 py-1.5 rounded bg-[var(--color-sidebar)] text-white font-semibold disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Account"}
                 </button>
@@ -447,7 +447,7 @@ export default function StaffPage() {
       {pwTarget && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 Change Password — @{pwTarget.username}
               </h3>
@@ -526,7 +526,7 @@ export default function StaffPage() {
                 <button
                   type="submit"
                   disabled={pwSaving}
-                  className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
+                  className="px-4 py-1.5 rounded bg-[var(--color-sidebar)] text-white font-semibold disabled:opacity-50"
                 >
                   {pwSaving ? "Updating..." : "Update Password"}
                 </button>

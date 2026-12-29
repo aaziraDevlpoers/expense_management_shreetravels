@@ -38,9 +38,9 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1b2e55] via-[#234675] to-[#132240] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--color-sidebar)] p-4">
       <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="bg-[#1e325c] px-6 py-5 text-white">
+        <div className="bg-[var(--color-sidebar)] px-6 py-5 text-white">
           <h1 className="text-lg font-bold">Forgot Password</h1>
           <p className="text-xs text-slate-300 mt-0.5">
             Request a password reset for your Driver Hisob account
@@ -72,7 +72,7 @@ export default function ForgotPasswordPage() {
               <div className="pt-1">
                 <Link
                   href={devToken ? `/reset-password?token=${encodeURIComponent(devToken)}` : "/reset-password"}
-                  className="inline-block font-semibold text-[#234675] underline"
+                  className="inline-block font-semibold text-[var(--color-primary)] underline"
                 >
                   Proceed to Reset Password →
                 </Link>
@@ -92,7 +92,7 @@ export default function ForgotPasswordPage() {
                 onChange={(e) => setIdentifier(e.target.value)}
                 required
                 placeholder="Enter your username or email"
-                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#234675]"
+                className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
               />
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-[#234675] hover:bg-[#1a355a] disabled:opacity-50 text-white text-sm font-semibold rounded-md transition-colors"
+            className="w-full py-2.5 px-4 btn-primary disabled:opacity-50 text-white text-sm font-semibold rounded-md transition-colors"
           >
             {loading ? "Submitting..." : "Request Password Reset"}
           </button>
@@ -113,7 +113,7 @@ export default function ForgotPasswordPage() {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Sign In</span>
             </Link>
-            <Link href="/reset-password" className="text-[#234675] hover:underline font-medium">
+            <Link href="/reset-password" className="text-[var(--color-primary)] hover:underline font-medium">
               Have a reset token?
             </Link>
           </div>

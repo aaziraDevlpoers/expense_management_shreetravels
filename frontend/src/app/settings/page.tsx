@@ -52,37 +52,37 @@ export default function SettingsPage() {
     >
       <form
         onSubmit={handleSave}
-        className="max-w-xl bg-white rounded-lg border border-slate-200 p-6 space-y-4 text-xs"
+        className="max-w-xl panel-card p-6 space-y-4 text-xs"
       >
         {saved && (
-          <div className="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-2">
+          <div className="p-3 rounded-[var(--radius-control)] border border-[var(--color-money-positive)]/30 bg-[var(--color-page)] text-[var(--color-money-positive)] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4" />
             <span>Settings saved successfully.</span>
           </div>
         )}
         <div>
-          <label className="block font-semibold mb-1">Agency / Company Name</label>
+          <label className="block font-semibold mb-1 text-[var(--color-text)]">Agency / company name</label>
           <input
             type="text"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             required
-            className="w-full px-3 py-2 border border-slate-300 rounded"
+            className="input-control w-full px-3 py-2"
           />
         </div>
         <div className="grid grid-cols-3 gap-3">
           <div>
-            <label className="block font-semibold mb-1">Currency Symbol</label>
+            <label className="block font-semibold mb-1 text-[var(--color-text)]">Currency symbol</label>
             <input
               type="text"
               value={currencySymbol}
               onChange={(e) => setCurrencySymbol(e.target.value)}
               required
-              className="w-full px-3 py-2 border border-slate-300 rounded"
+              className="input-control w-full px-3 py-2"
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Session TTL (Hours)</label>
+            <label className="block font-semibold mb-1 text-[var(--color-text)]">Session TTL (hours)</label>
             <input
               type="number"
               min={1}
@@ -90,11 +90,11 @@ export default function SettingsPage() {
               value={sessionTtlHours}
               onChange={(e) => setSessionTtlHours(e.target.value)}
               required
-              className="w-full px-3 py-2 border border-slate-300 rounded"
+              className="input-control w-full px-3 py-2"
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Default Page Size</label>
+            <label className="block font-semibold mb-1 text-[var(--color-text)]">Default page size</label>
             <input
               type="number"
               min={10}
@@ -102,7 +102,7 @@ export default function SettingsPage() {
               value={defaultPageSize}
               onChange={(e) => setDefaultPageSize(e.target.value)}
               required
-              className="w-full px-3 py-2 border border-slate-300 rounded"
+              className="input-control w-full px-3 py-2"
             />
           </div>
         </div>
@@ -110,9 +110,9 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded bg-[#234675] hover:bg-[#1a355a] text-white font-semibold disabled:opacity-50"
+            className="btn-primary px-4 py-2 font-semibold disabled:opacity-50"
           >
-            {saving ? "Saving..." : "Save Settings"}
+            {saving ? "Saving..." : "Save settings"}
           </button>
         </div>
       </form>

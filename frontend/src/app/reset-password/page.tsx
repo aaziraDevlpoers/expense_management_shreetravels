@@ -75,7 +75,7 @@ function ResetPasswordForm() {
             onChange={(e) => setToken(e.target.value)}
             required
             placeholder="Paste your reset token"
-            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#234675]"
+            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
           />
         </div>
       </div>
@@ -93,7 +93,7 @@ function ResetPasswordForm() {
             required
             minLength={8}
             placeholder="Enter new password"
-            className="w-full pl-9 pr-10 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#234675]"
+            className="w-full pl-9 pr-10 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
           />
           <button
             type="button"
@@ -118,7 +118,7 @@ function ResetPasswordForm() {
             required
             minLength={8}
             placeholder="Re-enter new password"
-            className="w-full pl-9 pr-10 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#234675]"
+            className="w-full pl-9 pr-10 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
           />
           <button
             type="button"
@@ -133,7 +133,7 @@ function ResetPasswordForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 px-4 bg-[#234675] hover:bg-[#1a355a] disabled:opacity-50 text-white text-sm font-semibold rounded-md transition-colors"
+        className="w-full py-2.5 px-4 btn-primary disabled:opacity-50 text-white text-sm font-semibold rounded-md transition-colors"
       >
         {loading ? "Resetting..." : "Reset Password"}
       </button>
@@ -153,9 +153,9 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1b2e55] via-[#234675] to-[#132240] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--color-sidebar)] p-4">
       <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="bg-[#1e325c] px-6 py-5 text-white">
+        <div className="bg-[var(--color-sidebar)] px-6 py-5 text-white">
           <h1 className="text-lg font-bold">Reset Password</h1>
           <p className="text-xs text-slate-300 mt-0.5">
             Set a new password using your reset token

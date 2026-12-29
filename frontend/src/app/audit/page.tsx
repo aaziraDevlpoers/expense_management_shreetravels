@@ -102,7 +102,7 @@ export default function AuditLogsPage() {
         <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
           <div className="overflow-hidden">
             <table className="w-full text-xs">
-              <thead className="bg-[#234675] text-white">
+              <thead className="bg-[var(--color-sidebar)] text-white">
                 <tr>
                   <th className="px-3 py-2.5 text-left">Timestamp</th>
                   <th className="px-3 py-2.5 text-left">User</th>
@@ -134,7 +134,7 @@ export default function AuditLogsPage() {
                       </td>
                       <td className="px-3 py-2 font-semibold">{l.userName}</td>
                       <td className="px-3 py-2">{l.userRole}</td>
-                      <td className="px-3 py-2 font-semibold text-[#234675]">{l.action}</td>
+                      <td className="px-3 py-2 font-semibold text-[var(--color-primary)]">{l.action}</td>
                       <td className="px-3 py-2 font-mono text-[11px]">
                         {l.entityType} ({l.entityId.slice(0, 10)})
                       </td>
@@ -183,7 +183,7 @@ export default function AuditLogsPage() {
       {selected && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 Audit Detail — {selected.action} ({selected.entityType})
               </h3>

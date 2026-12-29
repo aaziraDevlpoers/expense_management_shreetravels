@@ -125,7 +125,7 @@ export default function ExcelImportPage() {
             <button
               type="submit"
               disabled={!file || loading}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#234675] hover:bg-[#1a355a] text-white text-xs font-semibold disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded btn-primary text-white text-xs font-semibold disabled:opacity-50"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{loading ? "Validating..." : "Validate & Preview"}</span>
@@ -161,7 +161,7 @@ export default function ExcelImportPage() {
 
             <div className="max-h-[55vh] overflow-y-auto">
               <table className="w-full text-xs">
-                <thead className="bg-[#234675] text-white sticky top-0">
+                <thead className="bg-[var(--color-sidebar)] text-white sticky top-0">
                   <tr>
                     <th className="px-2.5 py-2 text-left">Row</th>
                     <th className="px-2.5 py-2 text-left">Status</th>

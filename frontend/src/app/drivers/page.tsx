@@ -166,7 +166,7 @@ export default function DriversPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by driver name, ID, or phone..."
-              className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#234675]"
+              className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
             />
           </div>
           <select
@@ -184,7 +184,7 @@ export default function DriversPage() {
         <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
           <div className="overflow-hidden">
             <table className="w-full text-xs">
-              <thead className="bg-[#234675] text-white">
+              <thead className="bg-[var(--color-sidebar)] text-white">
                 <tr>
                   <th className="px-3 py-2.5 text-left">Driver ID</th>
                   <th className="px-3 py-2.5 text-left">Driver Name</th>
@@ -217,7 +217,7 @@ export default function DriversPage() {
                       <td className="px-3 py-2.5 font-semibold">
                         <Link
                           href={`/drivers/${d.id}`}
-                          className="text-[#234675] hover:underline inline-flex items-center gap-1"
+                          className="text-[var(--color-primary)] hover:underline inline-flex items-center gap-1"
                         >
                           <span>{d.name}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -248,7 +248,7 @@ export default function DriversPage() {
                       <td className="px-3 py-2.5 text-right space-x-2 whitespace-nowrap">
                         <Link
                           href={`/drivers/${d.id}`}
-                          className="inline-flex items-center px-2 py-1 rounded bg-[#eef2f9] text-[#234675] hover:bg-[#dfe7f4] font-medium"
+                          className="inline-flex items-center px-2 py-1 rounded bg-[#eef2f9] text-[var(--color-primary)] hover:bg-[#dfe7f4] font-medium"
                         >
                           Open Ledger
                         </Link>
@@ -284,7 +284,7 @@ export default function DriversPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-lg w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 {editing ? `Edit Driver — ${editing.driverCode}` : "Add New Driver"}
               </h3>
@@ -407,7 +407,7 @@ export default function DriversPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
+                  className="px-4 py-1.5 rounded bg-[var(--color-sidebar)] text-white font-semibold disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save Driver"}
                 </button>

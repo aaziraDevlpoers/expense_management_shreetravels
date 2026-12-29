@@ -7,8 +7,8 @@ import { QuickEntryForm } from "@/components/QuickEntryForm";
 export default function QuickEntryPage() {
   return (
     <AppShell
-      title="Quick Entry Form"
-      subtitle="Enter trip advances, expenses, and cash jama — updates Master Entries, Driver Ledger & Summary automatically"
+      title="Drivers Entry"
+      subtitle="Enter driver trip advances, expenses, and cash jama — updates Master Entries, Driver Ledger & Summary automatically"
     >
       <QuickEntryForm />
     </AppShell>

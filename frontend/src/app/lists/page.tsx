@@ -30,31 +30,33 @@ export default function ListsPage() {
       subtitle="Centralized lists of Drivers, Vehicles, and BPO Staff retrieved live from PostgreSQL"
     >
       {loading ? (
-        <div className="bg-white p-8 rounded-lg border border-slate-200 text-center text-sm text-slate-500">
+        <div className="panel-card p-8 text-center text-sm text-[var(--color-text-muted)]">
           Loading master lists...
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Drivers List */}
-          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
-            <div className="bg-[#234675] text-white px-4 py-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold">DRIVERS ({drivers.length})</span>
-              <Link href="/drivers" className="text-[11px] underline text-slate-200">
+          <div className="panel-card overflow-hidden">
+            <div className="bg-[var(--color-page)] border-b border-[var(--color-border)] px-4 py-2.5 flex items-center justify-between">
+              <span className="text-xs font-semibold text-[var(--color-text)]">Drivers ({drivers.length})</span>
+              <Link href="/drivers" className="text-[11px] font-medium text-[var(--color-primary)] hover:underline">
                 Manage
               </Link>
             </div>
-            <ul className="divide-y divide-slate-100 max-h-[500px] overflow-y-auto text-xs">
+            <ul className="divide-y divide-[var(--color-border)] max-h-[500px] overflow-y-auto text-xs">
               {drivers.map((d) => (
                 <li key={d.id} className="px-4 py-2.5 flex items-center justify-between">
                   <div>
-                    <Link href={`/drivers/${d.id}`} className="font-semibold text-[#234675] hover:underline">
+                    <Link href={`/drivers/${d.id}`} className="font-semibold text-[var(--color-primary)] hover:underline">
                       {d.name}
                     </Link>
-                    <div className="text-[10px] text-slate-400">{d.driverCode}</div>
+                    <div className="text-[10px] text-[var(--color-text-muted)]">{d.driverCode}</div>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                      d.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                      d.status === "ACTIVE"
+                        ? "border-[var(--color-money-positive)]/30 text-[var(--color-money-positive)] bg-[var(--color-page)]"
+                        : "border-[var(--color-border)] text-[var(--color-text-muted)] bg-[var(--color-page)]"
                     }`}
                   >
                     {d.status}
@@ -65,22 +67,24 @@ export default function ListsPage() {
           </div>
 
           {/* Vehicles List */}
-          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
-            <div className="bg-[#234675] text-white px-4 py-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold">VEHICLES / CARS ({vehicles.length})</span>
+          <div className="panel-card overflow-hidden">
+            <div className="bg-[var(--color-page)] border-b border-[var(--color-border)] px-4 py-2.5 flex items-center justify-between">
+              <span className="text-xs font-semibold text-[var(--color-text)]">Vehicles / cars ({vehicles.length})</span>
             </div>
-            <ul className="divide-y divide-slate-100 max-h-[500px] overflow-y-auto text-xs">
+            <ul className="divide-y divide-[var(--color-border)] max-h-[500px] overflow-y-auto text-xs">
               {vehicles.map((v) => (
                 <li key={v.id} className="px-4 py-2.5 flex items-center justify-between">
                   <div>
-                    <div className="font-semibold text-slate-800">{v.registrationNumber}</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="font-semibold text-[var(--color-text)]">{v.registrationNumber}</div>
+                    <div className="text-[10px] text-[var(--color-text-muted)]">
                       {v.vehicleCode} • {v.vehicleType}
                     </div>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                      v.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                      v.status === "ACTIVE"
+                        ? "border-[var(--color-money-positive)]/30 text-[var(--color-money-positive)] bg-[var(--color-page)]"
+                        : "border-[var(--color-border)] text-[var(--color-text-muted)] bg-[var(--color-page)]"
                     }`}
                   >
                     {v.status}
@@ -91,22 +95,24 @@ export default function ListsPage() {
           </div>
 
           {/* BPO & Admin Staff List */}
-          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
-            <div className="bg-[#234675] text-white px-4 py-2.5">
-              <span className="text-xs font-semibold">STAFF ACCOUNTS ({users.length})</span>
+          <div className="panel-card overflow-hidden">
+            <div className="bg-[var(--color-page)] border-b border-[var(--color-border)] px-4 py-2.5">
+              <span className="text-xs font-semibold text-[var(--color-text)]">Staff accounts ({users.length})</span>
             </div>
-            <ul className="divide-y divide-slate-100 max-h-[500px] overflow-y-auto text-xs">
+            <ul className="divide-y divide-[var(--color-border)] max-h-[500px] overflow-y-auto text-xs">
               {users.map((u) => (
                 <li key={u.id} className="px-4 py-2.5 flex items-center justify-between">
                   <div>
-                    <div className="font-semibold text-slate-800">{u.name}</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="font-semibold text-[var(--color-text)]">{u.name}</div>
+                    <div className="text-[10px] text-[var(--color-text-muted)]">
                       @{u.username} • {u.role}
                     </div>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                      u.isActive ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                      u.isActive
+                        ? "border-[var(--color-money-positive)]/30 text-[var(--color-money-positive)] bg-[var(--color-page)]"
+                        : "border-[var(--color-border)] text-[var(--color-text-muted)] bg-[var(--color-page)]"
                     }`}
                   >
                     {u.isActive ? "ACTIVE" : "INACTIVE"}

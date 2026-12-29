@@ -102,7 +102,7 @@ export default function MasterEntriesPage() {
       actions={
         <a
           href={`/api/export/excel?${exportQs.toString()}`}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-medium"
+          className="btn-outlined inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Export Excel</span>
@@ -110,9 +110,9 @@ export default function MasterEntriesPage() {
       }
     >
       <div className="space-y-4">
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 flex flex-wrap items-center gap-2.5 text-xs">
+        <div className="panel-card p-3.5 flex flex-wrap items-center gap-2.5 text-xs">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[var(--color-text-muted)] absolute left-2.5 top-2.5" />
             <input
               type="text"
               value={search}
@@ -121,7 +121,7 @@ export default function MasterEntriesPage() {
                 setPage(1);
               }}
               placeholder="Search trip details, entry ID, driver, vehicle..."
-              className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded"
+              className="input-control w-full pl-8 pr-3 py-1.5"
             />
           </div>
           <select
@@ -130,9 +130,9 @@ export default function MasterEntriesPage() {
               setDriverId(e.target.value);
               setPage(1);
             }}
-            className="px-2.5 py-1.5 border border-slate-300 rounded bg-white"
+            className="input-control px-2.5 py-1.5"
           >
-            <option value="">All Drivers</option>
+            <option value="">All drivers</option>
             {drivers.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.name}
@@ -145,9 +145,9 @@ export default function MasterEntriesPage() {
               setVehicleId(e.target.value);
               setPage(1);
             }}
-            className="px-2.5 py-1.5 border border-slate-300 rounded bg-white"
+            className="input-control px-2.5 py-1.5"
           >
-            <option value="">All Vehicles</option>
+            <option value="">All vehicles</option>
             {vehicles.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.registrationNumber}
@@ -161,7 +161,7 @@ export default function MasterEntriesPage() {
               setFromDate(e.target.value);
               setPage(1);
             }}
-            className="px-2.5 py-1.5 border border-slate-300 rounded"
+            className="input-control px-2.5 py-1.5"
           />
           <input
             type="date"
@@ -170,90 +170,90 @@ export default function MasterEntriesPage() {
               setToDate(e.target.value);
               setPage(1);
             }}
-            className="px-2.5 py-1.5 border border-slate-300 rounded"
+            className="input-control px-2.5 py-1.5"
           />
           <button
             onClick={() => {
               setSortBy("date");
               setSortDir((d) => (d === "desc" ? "asc" : "desc"));
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-slate-300 rounded bg-slate-50"
+            className="btn-outlined inline-flex items-center gap-1 px-2.5 py-1.5"
           >
             <ArrowUpDown className="w-3.5 h-3.5" />
             <span>Date ({sortDir})</span>
           </button>
         </div>
 
-        <div className="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
-          <div className="max-h-[68vh] overflow-y-auto">
-            <table className="w-full text-[11px] ledger-table border-collapse">
+        <div className="panel-card overflow-clip">
+          <div>
+            <table className="w-full text-[11px] table-light sticky-page-table border-collapse">
               <thead>
-                <tr className="bg-[#234675] text-white leading-tight">
-                  <th className="px-1.5 py-2 text-left">ID / DATE</th>
-                  <th className="px-1.5 py-2 text-left">DRIVER</th>
-                  <th className="px-1.5 py-2 text-left">CAR</th>
-                  <th className="px-1.5 py-2 text-left">TRIP DETAILS</th>
-                  <th className="px-1.5 py-2 text-right">OFF ADV</th>
-                  <th className="px-1.5 py-2 text-right">CUST ADV</th>
-                  <th className="px-1.5 py-2 text-right">START KM</th>
-                  <th className="px-1.5 py-2 text-right">FUEL</th>
-                  <th className="px-1.5 py-2 text-right">TOLL/P</th>
-                  <th className="px-1.5 py-2 text-right">OTHER</th>
-                  <th className="px-1.5 py-2 text-right">DA</th>
-                  <th className="px-1.5 py-2 text-right">CASH JAMA</th>
-                  <th className="px-1.5 py-2 text-right">BALANCE</th>
-                  <th className="px-1.5 py-2 text-left">REMARK</th>
-                  <th className="px-1.5 py-2 text-left">BY</th>
-                  <th className="px-1.5 py-2 text-center">ACT</th>
+                <tr>
+                  <th className="px-1.5 py-2.5 text-left">ID / date</th>
+                  <th className="px-1.5 py-2.5 text-left">Driver</th>
+                  <th className="px-1.5 py-2.5 text-left">Car</th>
+                  <th className="px-1.5 py-2.5 text-left">Trip details</th>
+                  <th className="px-1.5 py-2.5 text-right">Off adv</th>
+                  <th className="px-1.5 py-2.5 text-right">Cust adv</th>
+                  <th className="px-1.5 py-2.5 text-right">Start km</th>
+                  <th className="px-1.5 py-2.5 text-right">Fuel</th>
+                  <th className="px-1.5 py-2.5 text-right">Toll/P</th>
+                  <th className="px-1.5 py-2.5 text-right">Other</th>
+                  <th className="px-1.5 py-2.5 text-right">DA</th>
+                  <th className="px-1.5 py-2.5 text-right">Cash jama</th>
+                  <th className="px-1.5 py-2.5 text-right">Balance</th>
+                  <th className="px-1.5 py-2.5 text-left">Remark</th>
+                  <th className="px-1.5 py-2.5 text-left">By</th>
+                  <th className="px-1.5 py-2.5 text-center">Act</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[var(--color-border)]">
                 {loading ? (
                   <tr>
-                    <td colSpan={16} className="px-4 py-8 text-center text-slate-500">
+                    <td colSpan={16} className="px-4 py-8 text-center text-[var(--color-text-muted)]">
                       Loading master entries...
                     </td>
                   </tr>
                 ) : entries.length === 0 ? (
                   <tr>
-                    <td colSpan={16} className="px-4 py-8 text-center text-slate-500">
+                    <td colSpan={16} className="px-4 py-8 text-center text-[var(--color-text-muted)]">
                       No entries found.
                     </td>
                   </tr>
                 ) : (
                   entries.map((e) => (
-                    <tr key={e.id} className="hover:bg-slate-50">
+                    <tr key={e.id}>
                       <td className="px-1.5 py-1.5">
-                        <div className="font-mono text-[10px] text-slate-500">{e.entryCode}</div>
+                        <div className="font-mono text-[10px] text-[var(--color-text-muted)]">{e.entryCode}</div>
                         <div className="whitespace-nowrap">{e.date}</div>
                       </td>
                       <td className="px-1.5 py-1.5 font-medium break-words">
                         <Link
                           href={`/drivers/${e.driver.id}`}
-                          className="text-[#234675] hover:underline"
+                          className="text-[var(--color-primary)] hover:underline"
                         >
                           {e.driver.name}
                         </Link>
                       </td>
                       <td className="px-1.5 py-1.5">{e.vehicle.registrationNumber}</td>
                       <td className="px-1.5 py-1.5 break-words">{e.tripDetails}</td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.offAdv} /></td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.custAdv} /></td>
-                      <td className="px-1.5 py-1.5 text-right tabular-nums text-slate-600">{formatMoney(e.startKm)}</td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.fuel} /></td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.tollParking} /></td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.other} /></td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.da} /></td>
-                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.cashJama} /></td>
-                      <td className="px-1.5 py-1.5 text-right bg-slate-50/60">
-                        <MoneyCell value={e.tripBalance} highlightSign />
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.offAdv} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.custAdv} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right tabular-nums text-[var(--color-text-muted)]">{formatMoney(e.startKm)}</td>
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.fuel} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.tollParking} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.other} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.da} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right"><MoneyCell value={e.cashJama} showCurrency /></td>
+                      <td className="px-1.5 py-1.5 text-right bg-[var(--color-page)]">
+                        <MoneyCell value={e.tripBalance} highlightSign showCurrency />
                       </td>
-                      <td className="px-1.5 py-1.5 text-slate-600 break-words">{e.remark || "—"}</td>
-                      <td className="px-1.5 py-1.5 text-slate-600">
+                      <td className="px-1.5 py-1.5 text-[var(--color-text-muted)] break-words">{e.remark || "—"}</td>
+                      <td className="px-1.5 py-1.5 text-[var(--color-text-muted)]">
                         <div className="truncate max-w-[80px]" title={`Created: ${e.createdBy.name} | Updated: ${e.updatedBy.name}`}>
                           {e.createdBy.name}
                         </div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-[10px] opacity-75">
                           {new Date(e.updatedAt).toLocaleDateString()}
                         </div>
                       </td>
@@ -283,19 +283,19 @@ export default function MasterEntriesPage() {
                   ))
                 )}
               </tbody>
-              <tfoot className="bg-[#D8E2F8] font-bold text-slate-900 border-t-2 border-slate-300">
+              <tfoot className="bg-[var(--color-page)] font-bold text-[var(--color-text)] border-t-2 border-[var(--color-border)]">
                 <tr>
-                  <td colSpan={4} className="px-1.5 py-2">FILTERED TOTALS</td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.offAdv} /></td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.custAdv} /></td>
+                  <td colSpan={4} className="px-1.5 py-2">Filtered totals</td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.offAdv} showCurrency /></td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.custAdv} showCurrency /></td>
                   <td className="px-1.5 py-2 text-right">—</td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.fuel} /></td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.tollParking} /></td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.other} /></td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.da} /></td>
-                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.cashJama} /></td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.fuel} showCurrency /></td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.tollParking} showCurrency /></td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.other} showCurrency /></td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.da} showCurrency /></td>
+                  <td className="px-1.5 py-2 text-right"><MoneyCell value={totals.cashJama} showCurrency /></td>
                   <td className="px-1.5 py-2 text-right">
-                    <MoneyCell value={totals.tripBalance} highlightSign />
+                    <MoneyCell value={totals.tripBalance} highlightSign showCurrency />
                   </td>
                   <td colSpan={3}></td>
                 </tr>

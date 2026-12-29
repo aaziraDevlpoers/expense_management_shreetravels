@@ -18,6 +18,7 @@ import {
   Settings,
   LogOut,
   Menu,
+  Receipt,
   X,
   KeyRound,
   Eye,
@@ -41,7 +42,9 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/quick-entry", label: "Quick Entry", icon: PlusCircle },
+  { href: "/quick-entry", label: "Drivers Entry", icon: PlusCircle },
+  { href: "/car-entry", label: "Car Entry", icon: Car },
+  { href: "/office-expenses", label: "Office Expenses", icon: Receipt },
   { href: "/drivers", label: "Drivers & Ledgers", icon: Users },
   { href: "/master-entries", label: "Master Entries", icon: FileSpreadsheet },
   { href: "/summary", label: "Driver Summary", icon: Table2 },
@@ -55,6 +58,12 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 let cachedUser: AuthUser | null = null;
+let cachedAt = 0;
+const AUTH_CACHE_TTL_MS = 30_000;
+
+export function getCachedUser(): AuthUser | null {
+  return cachedUser;
+}
 
 export function AppShell({
   title,
@@ -86,19 +95,28 @@ export function AppShell({
 
   useEffect(() => {
     let active = true;
+    const now = Date.now();
+    if (cachedUser && now - cachedAt < AUTH_CACHE_TTL_MS) {
+      setLoading(false);
+      return;
+    }
+
     fetch("/api/auth/me")
       .then(async (res) => {
         if (!res.ok) {
           cachedUser = null;
+          cachedAt = 0;
           router.replace("/login");
           return;
         }
         const data = await res.json();
         cachedUser = data.user;
+        cachedAt = Date.now();
         if (active) setUser(data.user);
       })
       .catch(() => {
         cachedUser = null;
+        cachedAt = 0;
         router.replace("/login");
       })
       .finally(() => {
@@ -111,6 +129,7 @@ export function AppShell({
 
   async function handleLogout() {
     cachedUser = null;
+    cachedAt = 0;
     await fetch("/api/auth/logout", { method: "POST" });
     router.replace("/login");
   }
@@ -147,8 +166,10 @@ export function AppShell({
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f4f6fa]">
-        <div className="text-sm font-medium text-slate-600">Loading workspace...</div>
+      <div className="min-h-screen flex items-center justify-center bg-[var(--color-page)]">
+        <div className="text-sm font-medium text-[var(--color-text-muted)]">
+          Loading workspace...
+        </div>
       </div>
     );
   }
@@ -156,26 +177,29 @@ export function AppShell({
   const visibleNav = NAV_ITEMS.filter((item) => !item.adminOnly || user.role === "ADMIN");
 
   return (
-    <div className="min-h-screen flex bg-[#f4f6fa]">
+    <div className="min-h-screen flex bg-[var(--color-page)] text-[var(--color-text)]">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-60 bg-[#1e325c] text-slate-100 flex flex-col transition-transform lg:static lg:translate-x-0 ${
+        className={`no-print fixed inset-y-0 left-0 z-40 w-60 bg-[var(--color-sidebar)] text-[var(--color-sidebar-text)] flex flex-col transition-transform lg:static lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="h-14 px-4 flex items-center justify-between border-b border-white/10">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-white/15 flex items-center justify-center font-bold text-sm">
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--color-sidebar-active-bg)] border border-white/15 flex items-center justify-center font-bold text-sm text-white">
               DH
             </div>
             <div>
-              <div className="text-sm font-semibold leading-tight">Driver Hisob</div>
-              <div className="text-[11px] text-slate-300 leading-tight">Expense & Audit</div>
+              <div className="text-sm font-semibold leading-tight text-white">Driver Hisob</div>
+              <div className="text-[11px] text-[var(--color-sidebar-text)] opacity-80 leading-tight">
+                Expense &amp; Audit
+              </div>
             </div>
           </Link>
           <button
-            className="lg:hidden p-1 text-slate-300 hover:text-white"
+            className="lg:hidden p-1 text-[var(--color-sidebar-text)] hover:text-white"
             onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation menu"
           >
             <X className="w-5 h-5" />
           </button>
@@ -192,10 +216,10 @@ export function AppShell({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-[var(--radius-control)] text-sm transition-colors border-l-[3px] ${
                   active
-                    ? "bg-white/15 text-white font-medium"
-                    : "text-slate-200/85 hover:bg-white/10 hover:text-white"
+                    ? "bg-[var(--color-sidebar-active-bg)] border-l-[var(--color-sidebar-active-bar)] text-white font-medium"
+                    : "border-l-transparent text-[var(--color-sidebar-text)] hover:bg-[var(--color-sidebar-active-bg)] hover:text-white"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -205,19 +229,15 @@ export function AppShell({
           })}
         </nav>
 
-        <div className="p-3 border-t border-white/10 bg-[#18284a]">
+        <div className="p-3 border-t border-white/10 bg-black/15">
           <div className="flex items-center justify-between mb-2">
             <div className="min-w-0">
               <div className="text-xs font-semibold text-white truncate">{user.name}</div>
-              <div className="text-[11px] text-slate-300 truncate">@{user.username}</div>
+              <div className="text-[11px] text-[var(--color-sidebar-text)] opacity-80 truncate">
+                @{user.username}
+              </div>
             </div>
-            <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                user.role === "ADMIN"
-                  ? "bg-amber-400/20 text-amber-200 border border-amber-300/30"
-                  : "bg-sky-400/20 text-sky-200 border border-sky-300/30"
-              }`}
-            >
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[var(--color-sidebar-active-bg)] text-white border border-white/15">
               {user.role}
             </span>
           </div>
@@ -229,18 +249,18 @@ export function AppShell({
                   setPwSuccess(null);
                   setPwModalOpen(true);
                 }}
-                className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors"
+                className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-sidebar-active-bg)] hover:bg-white/15 text-xs font-medium text-white transition-colors"
               >
                 <KeyRound className="w-3.5 h-3.5" />
-                <span>Change Password</span>
+                <span>Change password</span>
               </button>
             )}
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-white/10 hover:bg-rose-600/80 text-xs font-medium text-white transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-sidebar-active-bg)] hover:bg-[var(--color-money-negative)] text-xs font-medium text-white transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out</span>
+              <span>Sign out</span>
             </button>
           </div>
         </div>
@@ -248,18 +268,19 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-14 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="no-print h-14 bg-[var(--color-card)] border-b border-[var(--color-border)] px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
             <button
-              className="lg:hidden p-1.5 rounded border border-slate-200 text-slate-700"
+              className="lg:hidden p-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] text-[var(--color-text)]"
               onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-base font-semibold text-slate-900 truncate">{title}</h1>
+              <h1 className="text-base font-semibold text-[var(--color-text)] truncate">{title}</h1>
               {subtitle && (
-                <p className="text-xs text-slate-500 truncate">{subtitle}</p>
+                <p className="text-xs text-[var(--color-text-muted)] truncate">{subtitle}</p>
               )}
             </div>
           </div>
@@ -267,10 +288,17 @@ export function AppShell({
             {actions}
             <Link
               href="/quick-entry"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#234675] hover:bg-[#1b365c] text-white text-xs font-medium transition-colors"
+              className="btn-primary hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
             >
               <PlusCircle className="w-3.5 h-3.5" />
-              <span>Quick Entry</span>
+              <span>Drivers entry</span>
+            </Link>
+            <Link
+              href="/car-entry"
+              className="btn-outlined hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
+            >
+              <Car className="w-3.5 h-3.5" />
+              <span>Car entry</span>
             </Link>
           </div>
         </header>
@@ -282,43 +310,43 @@ export function AppShell({
 
       {pwModalOpen && user.role === "ADMIN" && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold">Reset / Change Password</h3>
+          <div className="panel-card max-w-md w-full overflow-hidden">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
+              <h3 className="text-sm font-semibold">Reset / Change password</h3>
               <button onClick={() => setPwModalOpen(false)}>✕</button>
             </div>
             <form onSubmit={handleChangePassword} className="p-5 space-y-3 text-xs">
               {pwError && (
-                <div className="p-2.5 rounded bg-rose-50 border border-rose-200 text-rose-800">
+                <div className="p-2.5 rounded-[var(--radius-control)] border border-[var(--color-money-negative)]/30 bg-[var(--color-page)] text-[var(--color-money-negative)]">
                   {pwError}
                 </div>
               )}
               {pwSuccess && (
-                <div className="p-2.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800">
+                <div className="p-2.5 rounded-[var(--radius-control)] border border-[var(--color-money-positive)]/30 bg-[var(--color-page)] text-[var(--color-money-positive)]">
                   {pwSuccess}
                 </div>
               )}
               <div>
-                <label className="block font-semibold mb-1">Current Password *</label>
+                <label className="block font-semibold mb-1">Current password *</label>
                 <div className="relative">
                   <input
                     type={showCurPw ? "text" : "password"}
                     value={curPw}
                     onChange={(e) => setCurPw(e.target.value)}
                     required
-                    className="w-full px-3 py-2 pr-9 border border-slate-300 rounded"
+                    className="input-control w-full px-3 py-2 pr-9"
                   />
                   <button
                     type="button"
                     onClick={() => setShowCurPw((v) => !v)}
-                    className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-2.5 top-2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                   >
                     {showCurPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
               <div>
-                <label className="block font-semibold mb-1">New Password (min 8 chars) *</label>
+                <label className="block font-semibold mb-1">New password (min 8 chars) *</label>
                 <div className="relative">
                   <input
                     type={showNewPw ? "text" : "password"}
@@ -326,42 +354,42 @@ export function AppShell({
                     onChange={(e) => setNewPw(e.target.value)}
                     required
                     minLength={8}
-                    className="w-full px-3 py-2 pr-9 border border-slate-300 rounded"
+                    className="input-control w-full px-3 py-2 pr-9"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPw((v) => !v)}
-                    className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-2.5 top-2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                   >
                     {showNewPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
               <div>
-                <label className="block font-semibold mb-1">Confirm New Password *</label>
+                <label className="block font-semibold mb-1">Confirm new password *</label>
                 <input
                   type={showNewPw ? "text" : "password"}
                   value={confPw}
                   onChange={(e) => setConfPw(e.target.value)}
                   required
                   minLength={8}
-                  className="w-full px-3 py-2 border border-slate-300 rounded"
+                  className="input-control w-full px-3 py-2"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--color-border)]">
                 <button
                   type="button"
                   onClick={() => setPwModalOpen(false)}
-                  className="px-3 py-1.5 rounded bg-slate-100 text-slate-700"
+                  className="btn-outlined px-3 py-1.5"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={pwSaving}
-                  className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
+                  className="btn-primary px-4 py-1.5 font-semibold disabled:opacity-50"
                 >
-                  {pwSaving ? "Updating..." : "Update Password"}
+                  {pwSaving ? "Updating..." : "Update password"}
                 </button>
               </div>
             </form>

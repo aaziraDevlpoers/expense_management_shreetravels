@@ -1,10 +1,43 @@
 @import "tailwindcss";
 
+:root {
+  --color-sidebar: #2B1E3F;
+  --color-sidebar-text: #D9D3E5;
+  --color-sidebar-active-bg: rgba(255, 255, 255, 0.08);
+  --color-sidebar-active-bar: #F2A81D;
+
+  --color-primary: #5B3A8E;
+  --color-primary-hover: #482D73;
+  --color-accent: #F2A81D;
+
+  --color-page: #F6F5F8;
+  --color-card: #FFFFFF;
+  --color-border: #E6E2EC;
+
+  --color-text: #1F1A29;
+  --color-text-muted: #6B6478;
+
+  --color-money-positive: #137A4B;
+  --color-money-negative: #C2333D;
+
+  --radius-control: 8px;
+  --radius-panel: 12px;
+}
+
 @layer base {
   body {
-    background-color: #f4f6fa;
-    color: #0f172a;
+    background-color: var(--color-page);
+    color: var(--color-text);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -12,9 +45,83 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Spreadsheet-grade sticky header and crisp borders */
+/* Shared Panel & Control Primitives */
+.panel-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+}
+
+.input-control {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-control);
+  transition: background-color 150ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-outlined {
+  background-color: var(--color-card);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  transition: background-color 150ms ease;
+}
+.btn-outlined:hover:not(:disabled) {
+  background-color: var(--color-page);
+}
+
+/* Table Standards */
+.table-light th,
+.sticky-table th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.sticky-page-table th {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 15;
+  white-space: nowrap;
+}
+
+.table-light th {
+  background-color: var(--color-page);
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+.table-light tbody tr:hover {
+  background-color: var(--color-page);
+}
+
 .ledger-table th {
   position: sticky;
   top: 0;
   z-index: 10;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
 }

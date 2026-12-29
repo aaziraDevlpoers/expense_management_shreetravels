@@ -81,101 +81,101 @@ export default function DriverSummaryPage() {
       }
     >
       <div className="space-y-4">
-        <div className="bg-white p-3.5 rounded-lg border border-slate-200 flex flex-wrap items-center gap-3 text-xs">
+        <div className="panel-card p-3.5 flex flex-wrap items-center gap-3 text-xs">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[var(--color-text-muted)] absolute left-2.5 top-2.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter by driver name or ID..."
-              className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded"
+              className="input-control w-full pl-8 pr-3 py-1.5"
             />
           </div>
           <input
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
-            className="px-2.5 py-1.5 border border-slate-300 rounded"
+            className="input-control px-2.5 py-1.5"
           />
-          <span className="text-slate-400">to</span>
+          <span className="text-[var(--color-text-muted)]">to</span>
           <input
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
-            className="px-2.5 py-1.5 border border-slate-300 rounded"
+            className="input-control px-2.5 py-1.5"
           />
         </div>
 
-        <div className="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
-          <div className="overflow-hidden">
-            <table className="w-full text-[11px] border-collapse">
+        <div className="panel-card overflow-clip">
+          <div>
+            <table className="w-full text-[11px] border-collapse table-light sticky-page-table">
               <thead>
-                <tr className="bg-[#234675] text-white leading-tight">
-                  <th className="px-2 py-2 text-left">DRIVER NAME</th>
-                  <th className="px-2 py-2 text-right">OPENING BAL</th>
-                  <th className="px-2 py-2 text-right">OFF ADV</th>
-                  <th className="px-2 py-2 text-right">CUST ADV</th>
-                  <th className="px-2 py-2 text-right">FUEL</th>
-                  <th className="px-2 py-2 text-right">TOLL/P</th>
-                  <th className="px-2 py-2 text-right">OTHER</th>
-                  <th className="px-2 py-2 text-right">DA</th>
-                  <th className="px-2 py-2 text-right">CASH JAMA</th>
-                  <th className="px-2 py-2 text-right">NET BALANCE</th>
+                <tr>
+                  <th className="px-2 py-2.5 text-left">Driver name</th>
+                  <th className="px-2 py-2.5 text-right">Opening bal</th>
+                  <th className="px-2 py-2.5 text-right">Off adv</th>
+                  <th className="px-2 py-2.5 text-right">Cust adv</th>
+                  <th className="px-2 py-2.5 text-right">Fuel</th>
+                  <th className="px-2 py-2.5 text-right">Toll/P</th>
+                  <th className="px-2 py-2.5 text-right">Other</th>
+                  <th className="px-2 py-2.5 text-right">DA</th>
+                  <th className="px-2 py-2.5 text-right">Cash jama</th>
+                  <th className="px-2 py-2.5 text-right">Net balance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[var(--color-border)]">
                 {loading ? (
                   <tr>
-                    <td colSpan={10} className="px-4 py-8 text-center text-slate-500">
+                    <td colSpan={10} className="px-4 py-8 text-center text-[var(--color-text-muted)]">
                       Calculating driver summary...
                     </td>
                   </tr>
                 ) : rows.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="px-4 py-8 text-center text-slate-500">
+                    <td colSpan={10} className="px-4 py-8 text-center text-[var(--color-text-muted)]">
                       No drivers found.
                     </td>
                   </tr>
                 ) : (
                   rows.map((r) => (
-                    <tr key={r.driverId} className="hover:bg-slate-50">
+                    <tr key={r.driverId}>
                       <td className="px-2 py-2 font-semibold break-words">
                         <Link
                           href={`/drivers/${r.driverId}`}
-                          className="text-[#234675] hover:underline"
+                          className="text-[var(--color-primary)] hover:underline"
                         >
                           {r.driverName}
                         </Link>
                       </td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.openingBal} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.offAdv} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.custAdv} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.fuel} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.tollParking} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.other} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.da} /></td>
-                      <td className="px-2 py-2 text-right"><MoneyCell value={r.cashJama} /></td>
-                      <td className="px-2 py-2 text-right bg-slate-50">
-                        <MoneyCell value={r.netBalance} highlightSign showLabel />
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.openingBal} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.offAdv} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.custAdv} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.fuel} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.tollParking} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.other} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.da} showCurrency /></td>
+                      <td className="px-2 py-2 text-right"><MoneyCell value={r.cashJama} showCurrency /></td>
+                      <td className="px-2 py-2 text-right bg-[var(--color-page)]">
+                        <MoneyCell value={r.netBalance} highlightSign showLabel showCurrency />
                       </td>
                     </tr>
                   ))
                 )}
               </tbody>
-              <tfoot className="bg-[#D8E2F8] font-bold text-slate-900 border-t-2 border-slate-300">
+              <tfoot className="bg-[var(--color-page)] font-bold text-[var(--color-text)] border-t-2 border-[var(--color-border)]">
                 <tr>
-                  <td className="px-2 py-2">TOTAL ({rows.length} drivers)</td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.openingBal} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.offAdv} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.custAdv} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.fuel} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.tollParking} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.other} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.da} /></td>
-                  <td className="px-2 py-2 text-right"><MoneyCell value={totals.cashJama} /></td>
-                  <td className="px-2 py-2 text-right">
-                    <MoneyCell value={totals.netBalance} highlightSign />
+                  <td className="px-2 py-2.5">Total ({rows.length} drivers)</td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.openingBal} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.offAdv} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.custAdv} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.fuel} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.tollParking} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.other} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.da} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right"><MoneyCell value={totals.cashJama} showCurrency /></td>
+                  <td className="px-2 py-2.5 text-right">
+                    <MoneyCell value={totals.netBalance} highlightSign showCurrency />
                   </td>
                 </tr>
               </tfoot>

@@ -48,7 +48,7 @@ describe("QuickEntryForm", () => {
     fireEvent.change(inputs[5], { target: { value: "110" } });
     fireEvent.change(inputs[6], { target: { value: "400" } });
 
-    expect(screen.getByText(/₹ -164/)).toBeInTheDocument();
+    expect(screen.getByText(/-₹164/)).toBeInTheDocument();
   });
 
   it("shouldShowValidationErrorWhenSubmittingWithoutDriver", async () => {

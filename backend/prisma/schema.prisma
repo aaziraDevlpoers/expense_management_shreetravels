@@ -17,6 +17,22 @@ enum RecordStatus {
   INACTIVE
 }
 
+enum CarEntryType {
+  TRIP
+  FIXED
+}
+
+enum OfficeExpenseCategory {
+  MAINTENANCE
+  PAPERS
+  RENT_BILLS
+  OPERATING_PAY
+  SALARY
+  LOAN_EMI
+  OUTSIDE_CAR_SALE
+  OTHER
+}
+
 enum AuditAction {
   CREATE
   UPDATE
@@ -50,6 +66,10 @@ model User {
   passwordResetTokens PasswordResetToken[]
   createdEntries      TripEntry[] @relation("TripEntryCreator")
   updatedEntries      TripEntry[] @relation("TripEntryUpdater")
+  createdCarEntries   CarEntry[]  @relation("CarEntryCreator")
+  updatedCarEntries   CarEntry[]  @relation("CarEntryUpdater")
+  createdOfficeExps   OfficeExpense[] @relation("OfficeExpCreator")
+  updatedOfficeExps   OfficeExpense[] @relation("OfficeExpUpdater")
   auditLogs           AuditLog[]
 
   @@index([role, isActive])
@@ -119,7 +139,9 @@ model Vehicle {
   createdAt          DateTime     @default(now())
   updatedAt          DateTime     @updatedAt
 
-  tripEntries TripEntry[]
+  tripEntries    TripEntry[]
+  carEntries     CarEntry[]
+  officeExpenses OfficeExpense[]
 
   @@index([status, registrationNumber])
 }
@@ -159,6 +181,61 @@ model TripEntry {
   @@index([date])
   @@index([vehicleId])
   @@index([createdById])
+}
+
+model CarEntry {
+  id           String       @id @default(cuid())
+  entryCode    String       @unique
+  entryType    CarEntryType @default(TRIP)
+  date         DateTime     @db.Date
+  vehicleId    String
+  vehicle      Vehicle      @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  driverName   String?
+  startKm      Decimal      @default(0) @db.Decimal(12, 2)
+  details      String
+  creditSale   Decimal      @default(0) @db.Decimal(14, 2)
+  cashSale     Decimal      @default(0) @db.Decimal(14, 2)
+  totalSale    Decimal      @default(0) @db.Decimal(14, 2)
+  fuel         Decimal      @default(0) @db.Decimal(14, 2)
+  toll         Decimal      @default(0) @db.Decimal(14, 2)
+  other        Decimal      @default(0) @db.Decimal(14, 2)
+  da           Decimal      @default(0) @db.Decimal(14, 2)
+  fixedExpense Decimal      @default(0) @db.Decimal(14, 2)
+  totalExpense Decimal      @default(0) @db.Decimal(14, 2)
+  tripBalance  Decimal      @default(0) @db.Decimal(14, 2)
+  createdById  String
+  createdBy    User         @relation("CarEntryCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById  String
+  updatedBy    User         @relation("CarEntryUpdater", fields: [updatedById], references: [id], onDelete: Restrict)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([vehicleId, date, createdAt])
+  @@index([entryType])
+  @@index([date])
+}
+
+model OfficeExpense {
+  id          String                @id @default(cuid())
+  entryCode   String                @unique
+  category    OfficeExpenseCategory
+  date        DateTime              @db.Date
+  vehicleId   String?
+  vehicle     Vehicle?              @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  title       String
+  details     String?
+  paymentMode String?
+  amount      Decimal               @default(0) @db.Decimal(14, 2)
+  extraData   Json?
+  createdById String
+  createdBy   User                  @relation("OfficeExpCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById String
+  updatedBy   User                  @relation("OfficeExpUpdater", fields: [updatedById], references: [id], onDelete: Restrict)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  @@index([category, date])
+  @@index([vehicleId])
 }
 
 model AuditLog {

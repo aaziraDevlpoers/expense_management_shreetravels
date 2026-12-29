@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, AlertCircle, RotateCcw, FileText, Save, Receipt } from "lucide-react";
-import { formatMoney, MoneyCell } from "./MoneyCell";
+import { formatCurrency, formatMoney, MoneyCell } from "./MoneyCell";
 
 interface DriverOption {
   id: string;
@@ -222,19 +222,19 @@ export function QuickEntryForm({
     <div className="space-y-5">
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden"
+        className="panel-card overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-5 py-3.5 border-b border-[var(--color-border)] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[var(--radius-control)] bg-[var(--color-page)] text-[var(--color-primary)] border border-[var(--color-border)] flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900">
-                Record New Driver Entry
+              <h2 className="text-sm font-semibold text-[var(--color-text)]">
+                Record new driver entry
               </h2>
-              <p className="text-[11px] text-slate-500">
-                Quick Entry Form — negative values allowed where applicable
+              <p className="text-[11px] text-[var(--color-text-muted)]">
+                Drivers entry form — negative values allowed where applicable
               </p>
             </div>
           </div>
@@ -242,7 +242,7 @@ export function QuickEntryForm({
           <button
             type="button"
             onClick={resetForm}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+            className="btn-outlined inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -251,13 +251,13 @@ export function QuickEntryForm({
 
         <div className="p-5 space-y-4">
           {error && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+            <div className="flex items-start gap-2 p-3 rounded-[var(--radius-control)] border border-[var(--color-money-negative)]/30 bg-[var(--color-page)] text-[var(--color-money-negative)] text-xs">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
           {success && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+            <div className="flex items-start gap-2 p-3 rounded-[var(--radius-control)] border border-[var(--color-money-positive)]/30 bg-[var(--color-page)] text-[var(--color-money-positive)] text-xs">
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{success}</span>
             </div>
@@ -266,15 +266,15 @@ export function QuickEntryForm({
           {/* Top 4-column row: Driver, Car, Date, Trip Details */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Driver <span className="text-rose-600">*</span>
+              <label className="block text-xs font-semibold text-[var(--color-text)] mb-1">
+                Driver <span className="text-[var(--color-money-negative)]">*</span>
               </label>
               <select
                 value={driverId}
                 onChange={(e) => setDriverId(e.target.value)}
                 disabled={Boolean(fixedDriverId)}
                 required
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100"
+                className="input-control w-full px-3 py-2 text-sm disabled:opacity-60"
               >
                 <option value="">Select driver...</option>
                 {drivers.map((d) => (
@@ -434,34 +434,36 @@ export function QuickEntryForm({
           </div>
 
           {/* Formula Pill + Submit Button */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-            <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[var(--color-border)]">
+            <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-[var(--radius-control)] bg-[var(--color-page)] border border-[var(--color-border)] text-xs">
               <div>
-                <div className="text-[10px] text-slate-500">Total Advances</div>
-                <div className="font-bold tabular-nums text-emerald-700">
-                  ₹ {formatMoney(totalAdvances)}
+                <div className="text-[10px] text-[var(--color-text-muted)]">Total advances</div>
+                <div className="font-bold tabular-nums text-[var(--color-money-positive)]">
+                  {formatCurrency(totalAdvances)}
                 </div>
               </div>
-              <span className="text-slate-400 font-bold">−</span>
+              <span className="text-[var(--color-text-muted)] font-bold">−</span>
               <div>
-                <div className="text-[10px] text-slate-500">Total Expenses + Cash Jama</div>
-                <div className="font-bold tabular-nums text-rose-700">
-                  ₹ {formatMoney(totalExpenses)}
+                <div className="text-[10px] text-[var(--color-text-muted)]">Total expenses + cash jama</div>
+                <div className="font-bold tabular-nums text-[var(--color-money-negative)]">
+                  {formatCurrency(totalExpenses)}
                 </div>
               </div>
-              <span className="text-slate-400 font-bold">=</span>
+              <span className="text-[var(--color-text-muted)] font-bold">=</span>
               <div>
-                <div className="text-[10px] text-slate-500">Trip Balance</div>
+                <div className="text-[10px] text-[var(--color-text-muted)]">Trip balance</div>
                 <div
-                  className={`text-sm font-bold tabular-nums ${
-                    liveTripBalance > 0
-                      ? "text-emerald-700"
-                      : liveTripBalance < 0
-                        ? "text-rose-700"
-                        : "text-slate-900"
-                  }`}
+                  className="text-sm font-bold tabular-nums"
+                  style={{
+                    color:
+                      liveTripBalance > 0
+                        ? "var(--color-money-positive)"
+                        : liveTripBalance < 0
+                          ? "var(--color-money-negative)"
+                          : "var(--color-text)",
+                  }}
                 >
-                  ₹ {formatMoney(liveTripBalance)}
+                  {formatCurrency(liveTripBalance)}
                 </div>
               </div>
             </div>
@@ -469,10 +471,10 @@ export function QuickEntryForm({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg shadow-sm transition-colors"
+              className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              <span>{submitting ? "Saving..." : "Submit Entry"}</span>
+              <span>{submitting ? "Saving..." : "Submit entry"}</span>
             </button>
           </div>
         </div>
@@ -480,116 +482,116 @@ export function QuickEntryForm({
 
       {showDriverPreview && (
         <>
-          {/* 4 Summary Cards matching screenshot */}
+          {/* 4 Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-              <div className="text-[11px] font-medium text-slate-500">
-                Total Office + Customer Advance (Last 10)
+            <div className="panel-card p-4">
+              <div className="text-xs font-medium text-[var(--color-text-muted)]">
+                Office + customer advance (last 10)
               </div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-emerald-700">
-                ₹ {formatMoney(previewTotals.advances)}
-              </div>
-            </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-              <div className="text-[11px] font-medium text-slate-500">
-                Total Expenses (Fuel + Toll + Other + DA)
-              </div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-rose-700">
-                ₹ {formatMoney(previewTotals.expenses)}
+              <div className="mt-1 text-lg font-bold tabular-nums text-[var(--color-money-positive)]">
+                {formatCurrency(previewTotals.advances)}
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-              <div className="text-[11px] font-medium text-slate-500">
-                Total Cash Jama Office (Last 10)
+            <div className="panel-card p-4">
+              <div className="text-xs font-medium text-[var(--color-text-muted)]">
+                Expenses (fuel + toll + other + DA)
               </div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-blue-600">
-                ₹ {formatMoney(previewTotals.cashJama)}
+              <div className="mt-1 text-lg font-bold tabular-nums text-[var(--color-money-negative)]">
+                {formatCurrency(previewTotals.expenses)}
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-              <div className="text-[11px] font-medium text-slate-500">
-                {driverId ? "Selected Driver Net Balance" : "Net Balance (Last 10 Entries)"}
+            <div className="panel-card p-4">
+              <div className="text-xs font-medium text-[var(--color-text-muted)]">
+                Cash jama office (last 10)
               </div>
-              <div className="mt-1 text-lg font-bold tabular-nums text-slate-900">
-                ₹ {formatMoney(driverId ? driverNetBalance : previewTotals.net)}
+              <div className="mt-1 text-lg font-bold tabular-nums text-[var(--color-primary)]">
+                {formatCurrency(previewTotals.cashJama)}
+              </div>
+            </div>
+            <div className="panel-card p-4">
+              <div className="text-xs font-medium text-[var(--color-text-muted)]">
+                {driverId ? "Selected driver net balance" : "Net balance (last 10 entries)"}
+              </div>
+              <div className="mt-1 text-lg font-bold tabular-nums text-[var(--color-text)]">
+                {formatCurrency(driverId ? driverNetBalance : previewTotals.net)}
               </div>
             </div>
           </div>
 
           {/* Last 10 Entries Report Table */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="panel-card overflow-clip">
+            <div className="px-5 py-3.5 border-b border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-semibold text-[var(--color-text)]">
                   {driverId
-                    ? `Selected Driver Last 10 Entries (${recentEntries.length})`
-                    : `Recent Entries — Last 10 (${recentEntries.length})`}
+                    ? `Selected driver last 10 entries (${recentEntries.length})`
+                    : `Recent entries — last 10 (${recentEntries.length})`}
                 </h3>
-                <p className="text-[11px] text-slate-500">
-                  Total = (Office Advance + Customer Advance) − (Fuel + Toll/P + Other + DA + Cash Jama)
+                <p className="text-[11px] text-[var(--color-text-muted)]">
+                  Total = (Office advance + Customer advance) − (Fuel + Toll/P + Other + DA + Cash jama)
                 </p>
               </div>
               {driverId && (
-                <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-full">
-                  Current Net Balance:{" "}
-                  <span className="font-bold text-slate-900">₹ {formatMoney(driverNetBalance)}</span>
+                <span className="text-xs font-semibold text-[var(--color-text)] bg-[var(--color-page)] border border-[var(--color-border)] px-3 py-1 rounded-full">
+                  Current net balance:{" "}
+                  <span className="font-bold">{formatCurrency(driverNetBalance)}</span>
                 </span>
               )}
             </div>
-            <div className="overflow-hidden">
-              <table className="w-full text-[11px]">
-                <thead className="border-b border-slate-200 text-[10px] font-semibold">
+            <div>
+              <table className="w-full text-[11px] table-light">
+                <thead>
                   <tr>
-                    <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">DATE</th>
+                    <th className="px-2 py-2 text-left">Date</th>
                     {!driverId && (
-                      <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">DRIVER</th>
+                      <th className="px-2 py-2 text-left">Driver</th>
                     )}
-                    <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">CAR</th>
-                    <th className="px-2 py-2 text-left bg-slate-50 text-slate-600">TRIP DETAILS</th>
-                    <th className="px-2 py-2 text-right bg-emerald-50 text-emerald-800">OFF ADV</th>
-                    <th className="px-2 py-2 text-right bg-emerald-50 text-emerald-800">CUST ADV</th>
-                    <th className="px-2 py-2 text-right bg-slate-50 text-slate-700">START KM</th>
-                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">FUEL</th>
-                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">TOLL/P</th>
-                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">OTHER</th>
-                    <th className="px-2 py-2 text-right bg-rose-50 text-rose-800">DA</th>
-                    <th className="px-2 py-2 text-right bg-blue-50 text-blue-800">CASH JAMA</th>
-                    <th className="px-2 py-2 text-right bg-slate-50 text-slate-800">TOTAL</th>
+                    <th className="px-2 py-2 text-left">Car</th>
+                    <th className="px-2 py-2 text-left">Trip details</th>
+                    <th className="px-2 py-2 text-right">Off adv</th>
+                    <th className="px-2 py-2 text-right">Cust adv</th>
+                    <th className="px-2 py-2 text-right">Start km</th>
+                    <th className="px-2 py-2 text-right">Fuel</th>
+                    <th className="px-2 py-2 text-right">Toll/P</th>
+                    <th className="px-2 py-2 text-right">Other</th>
+                    <th className="px-2 py-2 text-right">DA</th>
+                    <th className="px-2 py-2 text-right">Cash jama</th>
+                    <th className="px-2 py-2 text-right">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--color-border)]">
                   {recentEntries.length === 0 ? (
                     <tr>
                       <td
                         colSpan={driverId ? 12 : 13}
-                        className="px-3 py-8 text-center text-slate-500"
+                        className="px-3 py-8 text-center text-[var(--color-text-muted)]"
                       >
                         {driverId ? "No entries yet for this driver." : "No entries yet."}
                       </td>
                     </tr>
                   ) : (
                     recentEntries.map((r) => (
-                      <tr key={r.id} className="hover:bg-slate-50">
+                      <tr key={r.id}>
                         <td className="px-2 py-2 whitespace-nowrap">{r.date}</td>
                         {!driverId && (
-                          <td className="px-2 py-2 font-medium text-slate-700 break-words">
+                          <td className="px-2 py-2 font-medium text-[var(--color-text)] break-words">
                             {r.driver?.name ?? "—"}
                           </td>
                         )}
                         <td className="px-2 py-2">{r.vehicle.registrationNumber}</td>
                         <td className="px-2 py-2 break-words">{r.tripDetails}</td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.offAdv} /></td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.custAdv} /></td>
-                        <td className="px-2 py-2 text-right tabular-nums text-slate-700">
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.offAdv} showCurrency /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.custAdv} showCurrency /></td>
+                        <td className="px-2 py-2 text-right tabular-nums text-[var(--color-text-muted)]">
                           {formatMoney(r.startKm)}
                         </td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.fuel} /></td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.tollParking} /></td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.other} /></td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.da} /></td>
-                        <td className="px-2 py-2 text-right"><MoneyCell value={r.cashJama} /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.fuel} showCurrency /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.tollParking} showCurrency /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.other} showCurrency /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.da} showCurrency /></td>
+                        <td className="px-2 py-2 text-right"><MoneyCell value={r.cashJama} showCurrency /></td>
                         <td className="px-2 py-2 text-right">
-                          <MoneyCell value={r.tripBalance} highlightSign />
+                          <MoneyCell value={r.tripBalance} highlightSign showCurrency />
                         </td>
                       </tr>
                     ))

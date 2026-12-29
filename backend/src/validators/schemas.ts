@@ -133,6 +133,76 @@ export const reverseTripEntrySchema = z.object({
   reason: z.string().trim().min(3, "Reason for reversal is required").max(400),
 });
 
+export const createCarEntrySchema = z.object({
+  entryType: z.enum(["TRIP", "FIXED"]).default("TRIP"),
+  date: z.string().refine((d) => /^\d{4}-\d{2}-\d{2}$/.test(d), "Date must be YYYY-MM-DD"),
+  vehicleId: z.string().min(1, "Vehicle is required"),
+  driverName: z.string().trim().max(120).optional().or(z.literal("")),
+  startKm: decimalInput.default("0"),
+  details: z.string().trim().min(1, "Details are required").max(500),
+  creditSale: decimalInput.default("0"),
+  cashSale: decimalInput.default("0"),
+  fuel: decimalInput.default("0"),
+  toll: decimalInput.default("0"),
+  other: decimalInput.default("0"),
+  da: decimalInput.default("0"),
+  fixedExpense: decimalInput.default("0"),
+});
+
+export const updateCarEntrySchema = z.object({
+  entryType: z.enum(["TRIP", "FIXED"]).optional(),
+  date: z.string().refine((d) => /^\d{4}-\d{2}-\d{2}$/.test(d), "Date must be YYYY-MM-DD").optional(),
+  vehicleId: z.string().min(1).optional(),
+  driverName: z.string().trim().max(120).optional().nullable(),
+  startKm: decimalInput.optional(),
+  details: z.string().trim().min(1).max(500).optional(),
+  creditSale: decimalInput.optional(),
+  cashSale: decimalInput.optional(),
+  fuel: decimalInput.optional(),
+  toll: decimalInput.optional(),
+  other: decimalInput.optional(),
+  da: decimalInput.optional(),
+  fixedExpense: decimalInput.optional(),
+});
+
+export const officeExpenseCategoryEnum = z.enum([
+  "MAINTENANCE",
+  "PAPERS",
+  "RENT_BILLS",
+  "OPERATING_PAY",
+  "SALARY",
+  "LOAN_EMI",
+  "OUTSIDE_CAR_SALE",
+  "OTHER",
+]);
+
+const safeExtraData = z
+  .record(z.union([z.string().max(200), z.number().finite(), z.boolean(), z.null()]))
+  .optional()
+  .nullable();
+
+export const createOfficeExpenseSchema = z.object({
+  category: officeExpenseCategoryEnum,
+  date: z.string().refine((d) => /^\d{4}-\d{2}-\d{2}$/.test(d), "Date must be YYYY-MM-DD"),
+  vehicleId: z.string().optional().nullable(),
+  title: z.string().trim().min(1, "Title / Name is required").max(200),
+  details: z.string().trim().max(500).optional().or(z.literal("")),
+  paymentMode: z.string().trim().max(40).optional().or(z.literal("")),
+  amount: decimalInput.default("0"),
+  extraData: safeExtraData,
+});
+
+export const updateOfficeExpenseSchema = z.object({
+  category: officeExpenseCategoryEnum.optional(),
+  date: z.string().refine((d) => /^\d{4}-\d{2}-\d{2}$/.test(d), "Date must be YYYY-MM-DD").optional(),
+  vehicleId: z.string().optional().nullable(),
+  title: z.string().trim().min(1).max(200).optional(),
+  details: z.string().trim().max(500).optional().nullable(),
+  paymentMode: z.string().trim().max(40).optional().nullable(),
+  amount: decimalInput.optional(),
+  extraData: safeExtraData,
+});
+
 export const updateSettingsSchema = z.object({
   companyName: z.string().trim().min(2).max(120).optional(),
   currencySymbol: z.string().trim().min(1).max(10).optional(),

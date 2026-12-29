@@ -336,7 +336,7 @@ export default function DriverLedgerPage() {
                 </span>
               </div>
             </div>
-            <div className="p-3 rounded-lg bg-[#234675] text-white">
+            <div className="p-3 rounded-lg bg-[var(--color-sidebar)] text-white">
               <div className="text-[10px] font-bold uppercase text-slate-200">
                 Net Closing Balance
               </div>
@@ -416,31 +416,31 @@ export default function DriverLedgerPage() {
           </div>
 
           {/* Spreadsheet Ledger Table */}
-          <div className="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
-            <div className="max-h-[65vh] overflow-y-auto">
-              <table className="w-full text-[11px] ledger-table border-collapse">
+          <div className="bg-white rounded-lg border border-slate-300 shadow-sm overflow-clip">
+            <div>
+              <table className="w-full text-[11px] sticky-page-table border-collapse">
                 <thead>
-                  <tr className="bg-[#4B5C92] text-white leading-tight">
-                    <th className="px-1.5 py-2 text-left border-r border-white/15">DATE</th>
-                    <th className="px-1.5 py-2 text-left border-r border-white/15">CAR</th>
-                    <th className="px-1.5 py-2 text-left border-r border-white/15">TRIP DETAILS</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">OFF ADV</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">CUST ADV</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">START KM</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">FUEL</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">TOLL/P</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">OTHER</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">DA</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">CASH JAMA</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">TRIP BAL</th>
-                    <th className="px-1.5 py-2 text-right border-r border-white/15">RUN BAL</th>
-                    <th className="px-1.5 py-2 text-left border-r border-white/15">REMARK</th>
-                    <th className="px-1.5 py-2 text-center">ACTIONS</th>
+                  <tr className="bg-[var(--color-sidebar)] text-white leading-tight">
+                    <th className="px-1.5 py-2 text-left border-r border-white/15 bg-[var(--color-sidebar)]">DATE</th>
+                    <th className="px-1.5 py-2 text-left border-r border-white/15 bg-[var(--color-sidebar)]">CAR</th>
+                    <th className="px-1.5 py-2 text-left border-r border-white/15 bg-[var(--color-sidebar)]">TRIP DETAILS</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-emerald-900">OFF ADV</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-emerald-900">CUST ADV</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-[var(--color-sidebar)]">START KM</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-rose-900">FUEL</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-rose-900">TOLL/P</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-rose-900">OTHER</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-rose-900">DA</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-sky-900">CASH JAMA</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-[var(--color-sidebar)]">TRIP BAL</th>
+                    <th className="px-1.5 py-2 text-right border-r border-white/15 bg-[var(--color-sidebar)]">RUN BAL</th>
+                    <th className="px-1.5 py-2 text-left border-r border-white/15 bg-[var(--color-sidebar)]">REMARK</th>
+                    <th className="px-1.5 py-2 text-center bg-[var(--color-sidebar)]">ACTIONS</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {/* Opening Balance Row */}
-                  <tr className="bg-[#f0f3f8] font-semibold">
+                  <tr className="bg-[var(--color-page)] font-semibold">
                     <td className="px-1.5 py-1.5 border-r border-slate-200">—</td>
                     <td className="px-1.5 py-1.5 border-r border-slate-200">—</td>
                     <td className="px-1.5 py-1.5 border-r border-slate-200">OPENING BALANCE</td>
@@ -489,7 +489,7 @@ export default function DriverLedgerPage() {
                         <td className="px-1.5 py-1.5 text-right border-r border-slate-100 bg-slate-50/60">
                           <MoneyCell value={e.tripBalance} highlightSign />
                         </td>
-                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100 bg-[#f8faff]">
+                        <td className="px-1.5 py-1.5 text-right border-r border-slate-100 bg-[var(--color-page)]">
                           <MoneyCell value={e.runningBalance} highlightSign />
                         </td>
                         <td className="px-1.5 py-1.5 text-slate-600 border-r border-slate-100 break-words">
@@ -521,7 +521,7 @@ export default function DriverLedgerPage() {
                           <button
                             onClick={() => openHistory(e)}
                             title="View Audit History"
-                            className="p-1 rounded hover:bg-sky-100 text-[#234675]"
+                            className="p-1 rounded hover:bg-sky-100 text-[var(--color-primary)]"
                           >
                             <History className="w-3.5 h-3.5" />
                           </button>
@@ -550,7 +550,7 @@ export default function DriverLedgerPage() {
                     ))
                   )}
                 </tbody>
-                <tfoot className="bg-[#D8E2F8] font-bold text-slate-900 border-t-2 border-slate-300">
+                <tfoot className="bg-[var(--color-page)] font-bold text-slate-900 border-t-2 border-slate-300">
                   <tr>
                     <td colSpan={3} className="px-1.5 py-2">ALL-TIME DRIVER TOTALS</td>
                     <td className="px-1.5 py-2 text-right"><MoneyCell value={s.totalOfficeAdvances} /></td>
@@ -602,7 +602,7 @@ export default function DriverLedgerPage() {
       {editingEntry && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 Edit Historical Entry — {editingEntry.entryCode}
               </h3>
@@ -709,7 +709,7 @@ export default function DriverLedgerPage() {
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="px-4 py-1.5 rounded bg-[#234675] text-white font-semibold disabled:opacity-50"
+                  className="px-4 py-1.5 rounded bg-[var(--color-sidebar)] text-white font-semibold disabled:opacity-50"
                 >
                   {savingEdit ? "Recalculating..." : "Save & Recalculate Ledger"}
                 </button>
@@ -774,7 +774,7 @@ export default function DriverLedgerPage() {
       {historyEntryCode && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full overflow-hidden">
-            <div className="bg-[#234675] text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-[var(--color-sidebar)] text-white px-5 py-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 Audit History — {historyEntryCode}
               </h3>
@@ -787,7 +787,7 @@ export default function DriverLedgerPage() {
                 historyLogs.map((log) => (
                   <div key={log.id} className="p-3 rounded border border-slate-200 bg-slate-50 space-y-1">
                     <div className="flex items-center justify-between font-semibold">
-                      <span className="text-[#234675]">
+                      <span className="text-[var(--color-primary)]">
                         {log.action} by {log.userName} ({log.userRole})
                       </span>
                       <span className="text-slate-500 font-normal">

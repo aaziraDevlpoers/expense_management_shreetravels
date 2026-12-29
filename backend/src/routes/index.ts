@@ -5,6 +5,8 @@ import * as usersCtrl from "../controllers/users.controller";
 import * as driversCtrl from "../controllers/drivers.controller";
 import * as vehiclesCtrl from "../controllers/vehicles.controller";
 import * as entriesCtrl from "../controllers/entries.controller";
+import * as carEntriesCtrl from "../controllers/car-entries.controller";
+import * as officeExpCtrl from "../controllers/office-expenses.controller";
 import * as reportsCtrl from "../controllers/reports.controller";
 import * as importExportCtrl from "../controllers/import-export.controller";
 
@@ -48,10 +50,23 @@ router.get("/entries/:id", entriesCtrl.getEntry);
 router.patch("/entries/:id", entriesCtrl.updateEntry);
 router.post("/entries/:id/reverse", entriesCtrl.reverseEntry);
 
+// Car Entries
+router.get("/car-entries", carEntriesCtrl.listCarEntries);
+router.post("/car-entries", carEntriesCtrl.createCarEntry);
+router.patch("/car-entries/:id", carEntriesCtrl.updateCarEntry);
+router.delete("/car-entries/:id", carEntriesCtrl.deleteCarEntry);
+
+// Office Expenses
+router.get("/office-expenses", officeExpCtrl.listOfficeExpenses);
+router.post("/office-expenses", officeExpCtrl.createOfficeExpense);
+router.patch("/office-expenses/:id", officeExpCtrl.updateOfficeExpense);
+router.delete("/office-expenses/:id", officeExpCtrl.deleteOfficeExpense);
+
 // Reports, Summary, Dashboard, Audit, Settings
 router.get("/summary", reportsCtrl.getSummary);
 router.get("/dashboard", reportsCtrl.getDashboard);
 router.get("/reports", reportsCtrl.getReports);
+router.get("/reports/company-sheet", reportsCtrl.getCompanyReport);
 router.get("/audit", reportsCtrl.getAuditLogs);
 router.get("/settings", reportsCtrl.getSettings);
 router.patch("/settings", reportsCtrl.updateSettings);
